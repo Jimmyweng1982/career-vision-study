@@ -17,39 +17,39 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700&family=Huninn&display=swap" rel="stylesheet">
 <style>
-/* 版面想法：整頁是同一個夜晚，分成三種深度。最遠是固定的星空，中間是內容，最近是飄過的光點；捲動時三層速度不同。
-   開場的小房間是疊在一起的等角圖層，放在同一個 3D 空間裡，房間固定在畫面上，文字從旁邊捲過，捲動帶著鏡頭推進。
-   說明文字都放在玻璃質感、會隨滑鼠傾斜的懸浮卡片上，只有進門的按鈕用燈光的琥珀黃。這一頁只做深色。 */
+/* 版面想法：牛奶色的底、圓圓的字、粉彩色的圓角卡片。主角是一顆會眨眼的水晶球，旁邊的東西只做輕輕的飄、閃、搖；
+   粉紅色只留給進門的按鈕和被選中的那張卡。這一頁只做淺色。 */
 :root {
-  color-scheme: dark;
-  --night: #17132B;
-  --panel: #221C40;
-  --panel-2: #2B2450;
-  --edge: #0F0B20;
-  --line: #3A3162;
-  --ink: #F4ECDD;
-  --muted: #BDB2D3;
-  --lamp: #FFC45C;
-  --lamp-edge: #B67A1E;
-  --lamp-ink: #2A1B00;
-  --glow: #9BEBDD;
-  --rose: #F29CB0;
-  --glass: rgba(255, 255, 255, .075);
-  --glass-line: rgba(255, 255, 255, .2);
-  --todo-bg: #3A3110;
-  --todo-line: #E0B84A;
-  --todo-ink: #FBEBB5;
-  --display: "LXGW WenKai TC", "Kaiti TC", "DFKai-SB", "BiauKai", serif;
-  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+  --milk: #FFF8F3;
+  --mist: #F3EBFF;
+  --card: #FFFFFF;
+  --ink: #45365E;
+  --muted: #75668F;
+  --line: #E9DCF7;
+  --pink: #FF86A8;
+  --pink-deep: #E9547F;
+  --pink-soft: #FFE3EC;
+  --lav: #B7A2F3;
+  --lav-soft: #EADFFF;
+  --mint: #8FDCCB;
+  --mint-soft: #DDF6F0;
+  --butter: #FFD777;
+  --butter-soft: #FFF1CC;
+  --todo-bg: #FFF1BF;
+  --todo-line: #A67A00;
+  --todo-ink: #3B2C00;
+  --display: "Huninn", "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --body: "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--night);
+  background: var(--milk);
   color: var(--ink);
   font-family: var(--body);
   font-size: 17px;
@@ -57,61 +57,12 @@ body {
   overflow-x: clip;
 }
 p { margin: 0; }
-h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--display); font-weight: 700; }
-a { color: var(--glow); }
-a:focus-visible, .cta:focus-visible { outline: 3px solid var(--glow); outline-offset: 4px; }
-svg { display: block; max-width: 100%; height: auto; }
-svg.defs { position: absolute; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--display); font-weight: 400; }
+a { color: var(--pink-deep); }
+a:focus-visible, .cta:focus-visible { outline: 3px solid var(--lav); outline-offset: 4px; }
+svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-
-/* 最遠的一層：固定的星空，捲動時動得最慢 */
-.sky { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.sky i { position: absolute; left: -4%; right: -4%; top: 0; }
-.sky-neb {
-  height: 170%;
-  background:
-    radial-gradient(60vmax 44vmax at 78% 22%, rgba(74, 58, 140, .62) 0%, rgba(74, 58, 140, 0) 70%),
-    radial-gradient(46vmax 36vmax at 6% 4%, rgba(52, 40, 102, .7) 0%, rgba(52, 40, 102, 0) 70%),
-    radial-gradient(52vmax 40vmax at 20% 62%, rgba(40, 70, 120, .34) 0%, rgba(40, 70, 120, 0) 70%),
-    radial-gradient(48vmax 38vmax at 86% 88%, rgba(120, 52, 96, .3) 0%, rgba(120, 52, 96, 0) 70%);
-}
-.sky-far {
-  height: calc(100% + 240px);
-  opacity: .75;
-  background-size: 380px 380px;
-  background-image:
-    radial-gradient(1px 1px at 22px 40px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 120px 96px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 300px 30px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 210px 180px, #cfd6ff 50%, transparent 51%),
-    radial-gradient(1px 1px at 60px 250px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 340px 300px, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 160px 340px, #ffe9b0 50%, transparent 51%),
-    radial-gradient(1px 1px at 270px 110px, #fff 50%, transparent 51%);
-}
-.sky-near {
-  height: calc(100% + 620px);
-  opacity: .9;
-  background-size: 760px 760px;
-  background-image:
-    radial-gradient(2px 2px at 90px 120px, #fff 50%, transparent 51%),
-    radial-gradient(2.4px 2.4px at 420px 60px, #ffe9b0 50%, transparent 51%),
-    radial-gradient(2px 2px at 660px 330px, #a6f0e2 50%, transparent 51%),
-    radial-gradient(1.8px 1.8px at 250px 470px, #fff 50%, transparent 51%),
-    radial-gradient(2.4px 2.4px at 560px 640px, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 40px 690px, #f29cb0 50%, transparent 51%);
-}
-/* 最近的一層：飄過畫面的光點，捲動時動得最快 */
-.fore { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
-.fore-in { position: absolute; left: 0; right: 0; top: 0; height: 330vh; }
-.fore-in i { position: absolute; border-radius: 50%; }
-.orb-a { background: radial-gradient(circle, rgba(255, 196, 92, .2) 0%, rgba(255, 196, 92, .07) 40%, rgba(255, 196, 92, 0) 68%); }
-.orb-b { background: radial-gradient(circle, rgba(155, 235, 221, .17) 0%, rgba(155, 235, 221, .06) 40%, rgba(155, 235, 221, 0) 68%); }
-.orb-c { background: radial-gradient(circle, rgba(242, 156, 176, .16) 0%, rgba(242, 156, 176, .05) 40%, rgba(242, 156, 176, 0) 68%); }
-.mote { background: #FFF3C4; box-shadow: 0 0 10px 3px rgba(255, 243, 196, .55); opacity: .8; }
-
-.page { position: relative; z-index: 1; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
 /* 測試版提示 */
 .draft {
@@ -127,850 +78,491 @@ svg.defs { position: absolute; }
   background: var(--todo-bg);
   color: var(--todo-ink);
   border: 1.5px dashed var(--todo-line);
-  border-radius: 4px;
-  padding: 0 .4em;
-  font-family: var(--body);
-  font-weight: 500;
+  border-radius: 8px;
+  padding: 0 .5em;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-/* 玻璃質感的懸浮卡片：底在 ::before，內容可以再往前浮一層 */
-.persp { perspective: 1100px; }
-.glass {
+/* 開場 */
+.hero {
   position: relative;
-  border-radius: 22px;
-  transform-style: preserve-3d;
+  background:
+    radial-gradient(520px 380px at 12% 8%, var(--pink-soft) 0%, rgba(255, 227, 236, 0) 70%),
+    radial-gradient(560px 420px at 92% 30%, var(--mint-soft) 0%, rgba(221, 246, 240, 0) 70%),
+    linear-gradient(180deg, var(--mist) 0%, var(--milk) 100%);
 }
-.glass::before {
-  content: "";
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(150deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .05) 46%, rgba(155, 235, 221, .06) 100%);
-  border: 1px solid var(--glass-line);
-  box-shadow: 0 34px 60px -30px rgba(0, 0, 0, .85), 0 10px 22px -12px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .28);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
-}
-.glass::after {
-  content: "";
-  position: absolute; inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(240px 200px at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 70%);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-}
-.glass:hover::after { opacity: 1; }
-.glass > * { position: relative; }
-.tilt { transition: rotate .3s ease-out; will-change: rotate; }
-.pop { transform: translateZ(34px); }
-.pop-s { transform: translateZ(18px); }
-
-/* 開場：小房間固定在畫面上，文字從旁邊捲過 */
-.story { position: relative; }
-.story-grid {
-  max-width: 1200px; margin: 0 auto; padding: 0 22px;
+.hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  grid-template-areas: "head stage" "body stage" "steps stage";
-  column-gap: 28px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "head art" "body art";
+  grid-template-rows: auto 1fr;
+  gap: 0 30px;
+  padding-top: 44px;
+  padding-bottom: 30px;
 }
-.intro-head, .intro-body, .steps-col { position: relative; z-index: 2; }
-.intro-head { grid-area: head; padding-top: min(11svh, 104px); }
-.intro-body { grid-area: body; min-height: min(52svh, 500px); padding-bottom: 30px; }
-.steps-col { grid-area: steps; padding-bottom: min(16svh, 150px); }
-.stage {
-  grid-area: stage;
-  position: sticky; top: max(0px, calc((100svh - 980px) / 2));
-  z-index: 1;
-  height: min(100svh, 980px);
-  align-self: start;
-  display: grid; place-items: center;
-}
+.hero-head { grid-area: head; align-self: end; }
+.hero-body { grid-area: body; }
+.art { grid-area: art; align-self: center; }
 .who {
-  display: flex; flex-wrap: wrap; gap: 4px 14px;
-  font-size: 14px; letter-spacing: .06em;
+  display: inline-flex; flex-wrap: wrap; gap: 2px 12px;
+  font-size: 14px; letter-spacing: .04em;
   color: var(--muted);
-  padding-bottom: 16px;
-  border-bottom: 1px dashed var(--line);
-  margin-bottom: 26px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 16px;
+  margin-bottom: 22px;
 }
-.who b { color: var(--ink); font-weight: 500; }
+.who b { color: var(--ink); font-weight: 700; }
 h1 {
-  font-size: clamp(31px, 4.4vw, 52px);
-  line-height: 1.32;
+  font-size: clamp(32px, 4.7vw, 54px);
+  line-height: 1.35;
   letter-spacing: .02em;
 }
-h1 em { font-style: normal; color: var(--lamp); }
+h1 em {
+  font-style: normal; color: var(--pink-deep);
+  background: linear-gradient(transparent 62%, var(--butter) 62%, var(--butter) 92%, transparent 92%);
+  border-radius: 4px;
+}
 .lede {
-  margin-top: 22px;
+  margin-top: 20px;
   max-width: 28em;
   font-size: clamp(17px, 1.9vw, 19px);
 }
-.go { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 18px 22px; align-items: center; }
+.go { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px 22px; align-items: center; }
 .cta {
-  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
-  background: var(--lamp); color: var(--lamp-ink);
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0;
+  background: var(--pink); color: #3A2750;
   text-decoration: none;
   font-family: var(--display);
-  font-weight: 700; font-size: 22px; line-height: 1.35; letter-spacing: .04em;
-  padding: 13px 28px 14px;
-  border-radius: 14px;
-  box-shadow: 0 7px 0 var(--lamp-edge), 0 18px 34px -10px rgba(255, 196, 92, .45);
+  font-size: 24px; line-height: 1.4; letter-spacing: .06em;
+  padding: 12px 30px 13px;
+  border-radius: 999px;
+  border: 3px solid #3A2750;
+  box-shadow: 0 6px 0 #3A2750;
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.cta:hover { transform: translateY(-2px); box-shadow: 0 9px 0 var(--lamp-edge), 0 22px 38px -10px rgba(255, 196, 92, .5); }
-.cta:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--lamp-edge); }
-.cta small { font-family: var(--body); font-weight: 500; font-size: 13px; letter-spacing: 0; }
-.cta.pending { cursor: not-allowed; outline: 2px dashed var(--lamp-ink); outline-offset: -7px; }
-.cta.pending:hover, .cta.pending:active { transform: none; box-shadow: 0 7px 0 var(--lamp-edge), 0 18px 34px -10px rgba(255, 196, 92, .45); }
+.cta:hover { transform: translateY(-2px) rotate(-1.5deg); box-shadow: 0 8px 0 #3A2750; }
+.cta:active { transform: translateY(4px); box-shadow: 0 2px 0 #3A2750; }
+.cta small { font-family: var(--body); font-weight: 700; font-size: 12.5px; letter-spacing: 0; }
+.cta.pending { cursor: not-allowed; border-style: dashed; }
+.cta.pending:hover, .cta.pending:active { transform: none; box-shadow: 0 6px 0 #3A2750; }
 .go-note { font-size: 14.5px; line-height: 1.7; color: var(--muted); max-width: 17em; }
 .window {
-  margin-top: 30px;
-  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
-  background: var(--glass);
-  border: 1px solid var(--glass-line);
-  border-left: 5px solid var(--lamp);
-  border-radius: 12px;
-  padding: 9px 16px;
+  margin-top: 28px;
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+  background: var(--butter-soft);
+  border: 2px solid var(--butter);
+  border-radius: 16px;
+  padding: 8px 18px;
   font-size: 15.5px;
 }
-.window b { font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: .04em; }
-.hint { margin-top: 26px; font-size: 14.5px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.hint::before {
-  content: ""; width: 9px; height: 9px; flex: none;
-  border-right: 2px solid var(--lamp); border-bottom: 2px solid var(--lamp);
-  transform: rotate(45deg); margin-top: -4px;
-  animation: nudge 1.8s ease-in-out infinite;
-}
-@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 5px; } }
+.window b { font-family: var(--display); font-weight: 400; font-size: 21px; letter-spacing: .04em; }
+.wave { display: block; width: 100%; height: 46px; }
 
-/* 三件事：每一件一張卡，捲到的那張亮起來 */
-.steps-col > h2 { padding-top: 30px; }
-.chapter { min-height: min(72svh, 680px); display: grid; align-content: center; }
-.chapter-card {
-  display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 4px 18px; align-items: center;
-  padding: 18px 24px 22px 14px;
-  max-width: 30em;
-  transition: opacity .4s ease, scale .4s ease, rotate .3s ease-out;
+/* 主圖的小動畫 */
+.a-bob { animation: bob 4.5s ease-in-out infinite; }
+.a-float1 { animation: floaty 5s ease-in-out infinite; }
+.a-float2 { animation: floaty 5s ease-in-out -1.6s infinite; }
+.a-float3 { animation: floaty 5s ease-in-out -3.2s infinite; }
+.a-tw { animation: tw 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.a-glow { animation: glow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.a-blink { animation: blink 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.a-drift { animation: drift 9s ease-in-out infinite; }
+.a-drift2 { animation: drift 11s ease-in-out -4s infinite reverse; }
+.a-rock { animation: rock 6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.a-wag { animation: wag 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 100% 60%; }
+.a-breathe { animation: breathe 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.a-steam { animation: steam 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.a-write { animation: write 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 90%; }
+.a-spin { animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.a-hop { animation: hop 1.8s ease-in-out infinite; }
+.a-beat { animation: beat 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes tw { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .5; } }
+@keyframes glow { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.08); opacity: .55; } }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(16px); } }
+@keyframes rock { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes wag { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 1.05); } }
+@keyframes steam { 0% { transform: translateY(4px) scaleY(.8); opacity: 0; } 40% { opacity: .9; } 100% { transform: translateY(-10px) scaleY(1.1); opacity: 0; } }
+@keyframes write { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-7px); } }
+@keyframes beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } }
+@keyframes pop { 0% { transform: scale(.94) rotate(var(--r, 0deg)); } 55% { transform: scale(1.03) rotate(var(--r, 0deg)); } 100% { transform: scale(1) rotate(var(--r, 0deg)); } }
+.ball-face { cursor: default; }
+.art svg:hover .a-bob { animation-duration: 1.2s; }
+
+/* 三件事 */
+.three { padding: 26px 0 0; }
+.tiles {
+  list-style: none; margin: 28px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
 }
-.chapter-card .ico { grid-row: span 2; width: 100%; overflow: visible; }
-.chapter-card h3 { align-self: end; font-size: 25px; letter-spacing: .06em; display: flex; align-items: center; gap: .5em; }
-.chapter-card p { align-self: start; font-size: 17px; line-height: 1.7; }
+.tile {
+  --r: 0deg;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  padding: 14px 20px 22px;
+  box-shadow: 0 7px 0 var(--tone, var(--lav));
+  transform: rotate(var(--r));
+  transition: transform .2s ease;
+  min-width: 0;
+}
+.tile:nth-child(1) { --r: -1.5deg; --tone: var(--lav); }
+.tile:nth-child(2) { --r: 1deg; --tone: var(--mint); }
+.tile:nth-child(3) { --r: -1deg; --tone: var(--pink); }
+.tile:hover { transform: rotate(0deg) translateY(-5px); }
+.tile .ico { width: 100%; max-width: 190px; margin: 0 auto; }
+.tile h3 { font-size: 24px; letter-spacing: .06em; display: flex; align-items: center; gap: .5em; margin-top: 6px; }
 .num {
   display: inline-grid; place-items: center;
-  width: 1.75em; height: 1.75em; flex: none;
-  background: rgba(255, 196, 92, .14); color: var(--lamp);
-  border: 1px solid rgba(255, 196, 92, .5);
-  border-radius: 10px;
-  font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1;
+  width: 1.7em; height: 1.7em; flex: none;
+  background: var(--tone, var(--lav)); color: #3A2750;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--display); font-size: 19px; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.js-on .chapter-card { opacity: .62; scale: .96; }
-.js-on .chapter.is-on .chapter-card { opacity: 1; scale: 1; }
-.js-on .chapter.is-on .chapter-card::before { border-color: rgba(255, 196, 92, .7); }
-
-/* 小房間：疊在同一個 3D 空間裡的圖層 */
-.scene {
-  position: relative;
-  width: min(100%, calc((min(100svh, 980px) - 56px) * .9333));
-  aspect-ratio: 840 / 900;
-  perspective: 1400px;
-}
-.cam, .world, .ly, .ly-in { position: absolute; inset: 0; transform-style: preserve-3d; }
-.cam { transform-origin: 50% 57%; }
-.ly-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ly-shell { transform: translateZ(0); }
-.ly-furn { transform: translateZ(22px) scale(.9843); }
-.ly-mid { transform: translateZ(48px) scale(.9657); }
-.ly-front { transform: translateZ(78px) scale(.9443); }
-.ly-cards { transform: translateZ(150px) scale(.8929); }
-.ly-spark { transform: translateZ(210px) scale(.85); }
-@media (hover: none) {
-  .world { animation: sway 11s ease-in-out infinite; }
-}
-@keyframes sway { 0%, 100% { transform: rotateY(-4deg) rotateX(1.5deg); } 50% { transform: rotateY(4deg) rotateX(-1.5deg); } }
-
-/* 浮在水晶球上方的三張卡，正反兩面 */
-.fc {
-  position: absolute; width: 7.4%; aspect-ratio: 60 / 88;
-  translate: -50% -50%;
-  transform-style: preserve-3d;
-}
-.fc1 { left: 39.76%; top: 43.5%; rotate: -11deg; }
-.fc2 { left: 50%; top: 40.6%; width: 8.1%; }
-.fc3 { left: 60.24%; top: 43.5%; rotate: 11deg; }
-.fc-bob, .fc-in { position: absolute; inset: 0; transform-style: preserve-3d; }
-.fc-bob { animation: bob 5.5s ease-in-out infinite; }
-.fc1 .fc-bob { animation-delay: -1.4s; }
-.fc3 .fc-bob { animation-delay: -2.9s; }
-.fc-face {
-  position: absolute; inset: 0;
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  filter: drop-shadow(0 6px 6px rgba(10, 6, 30, .45));
-}
-.fc-face svg { width: 100%; height: 100%; overflow: visible; }
-.fc-back { transform: rotateY(180deg); }
-.fc-ring {
-  position: absolute; inset: -11%;
-  border-radius: 16%;
-  background: rgba(255, 196, 92, .3);
-  box-shadow: 0 0 26px 6px rgba(255, 196, 92, .5);
-  transform: translateZ(-1px);
-}
-.paper {
-  position: absolute; left: 31.2%; top: 50.2%; width: 8.8%; aspect-ratio: 74 / 96;
-  translate: -50% -50%; rotate: -8deg;
-  opacity: 0;
-  filter: drop-shadow(0 8px 8px rgba(10, 6, 30, .5));
-}
-.paper svg { width: 100%; height: 100%; overflow: visible; }
-.pl { transform-box: fill-box; transform-origin: 0 50%; }
-
-/* 房間裡本來就有的小動態 */
-.tw { animation: tw 3.2s ease-in-out infinite; }
-.glow { animation: glow 4.5s ease-in-out infinite; }
-.glow.slow { animation-duration: 7s; }
-#ballGlow, #floorGlow { animation: none; }
-.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.5s ease-in-out infinite; }
-.cat { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 4.2s ease-in-out infinite; }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9%); } }
-@keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
-@keyframes flick { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(.9, 1.12); } 70% { transform: scale(1.06, .94); } }
-@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.045); } }
+.tile p { margin-top: 8px; font-size: 16.5px; line-height: 1.7; }
 
 /* 先講清楚 */
-.facts { padding: 10px 0 0; }
+.facts { padding: 44px 0 0; }
 .facts dl {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
-.facts dl > div { padding: 16px 18px 18px; border-radius: 18px; min-width: 0; }
-.facts dt { font-size: 13.5px; letter-spacing: .12em; color: var(--glow); }
-.facts dd { margin: 2px 0 0; font-weight: 700; font-size: 18px; line-height: 1.5; }
-.facts dd span { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); }
+.facts dl > div {
+  border-radius: 22px;
+  padding: 14px 18px 16px;
+  min-width: 0;
+  border: 2px solid transparent;
+}
+.facts dl > div:nth-child(1) { background: var(--lav-soft); border-color: var(--lav); }
+.facts dl > div:nth-child(2) { background: var(--mint-soft); border-color: var(--mint); }
+.facts dl > div:nth-child(3) { background: var(--butter-soft); border-color: var(--butter); }
+.facts dl > div:nth-child(4) { background: var(--pink-soft); border-color: var(--pink); }
+.facts dt { font-size: 13.5px; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
+.facts dd { margin: 0; font-family: var(--display); font-size: 21px; line-height: 1.5; }
+.facts dd span { display: block; font-family: var(--body); font-size: 14.5px; color: var(--muted); }
 
 /* 內文 */
-main section { padding: 76px 0 0; }
-main section:last-of-type { padding-bottom: 84px; }
-.cols { display: grid; grid-template-columns: minmax(0, 14em) minmax(0, 39em); gap: 18px 48px; align-items: start; }
-h2 {
-  font-size: clamp(25px, 3.2vw, 31px); line-height: 1.4; letter-spacing: .04em;
-  color: var(--ink);
+main section { padding: 64px 0 0; }
+main section:last-of-type { padding-bottom: 72px; }
+.cols { display: grid; grid-template-columns: minmax(0, 16em) minmax(0, 37em); gap: 16px 44px; align-items: start; }
+h2 { font-size: clamp(26px, 3.3vw, 33px); line-height: 1.4; letter-spacing: .04em; }
+.cols > h2::before, .three h2::before {
+  content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .35em; vertical-align: .12em;
+  background: var(--pink); border-radius: 50%;
+  box-shadow: .62em 0 0 var(--butter);
+  margin-right: 1em;
 }
-.cols > h2::after, .steps-col > h2::after {
-  content: ""; display: block; width: 2.2em; height: 4px; border-radius: 2px;
-  background: var(--lamp); margin-top: 12px;
+.sheet {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  padding: 24px 28px 26px;
+  box-shadow: 0 6px 0 var(--line);
 }
-.sheet { padding: 26px 30px 28px; }
 .sheet > p + p { margin-top: 1em; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.plain li { padding-left: 1.5em; position: relative; }
+.plain li { padding-left: 1.6em; position: relative; }
 .plain li::before {
-  content: ""; position: absolute; left: .1em; top: .68em;
-  width: .55em; height: .55em; background: var(--glow);
-  transform: rotate(45deg); border-radius: 2px;
+  content: ""; position: absolute; left: .1em; top: .62em;
+  width: .7em; height: .7em; background: var(--mint); border-radius: 50%;
+  border: 2px solid var(--ink);
 }
-.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 12px; }
 .steps li {
   counter-increment: s;
-  display: grid; grid-template-columns: 2.5em minmax(0, 1fr); gap: 0 12px; align-items: start;
-  border-radius: 16px;
-  padding: 13px 18px 14px 14px;
+  display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 0 12px; align-items: start;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 12px 18px 13px 14px;
+  box-shadow: 0 5px 0 var(--line);
 }
-.steps li::before { border-radius: 16px; }
-.steps li > i {
+.steps li::before {
+  content: counter(s);
   display: grid; place-items: center;
-  width: 2.1em; height: 2.1em; margin-top: 2px;
-  background: rgba(255, 196, 92, .14); color: var(--lamp);
-  border: 1px solid rgba(255, 196, 92, .5); border-radius: 10px;
-  font-family: var(--display); font-style: normal; font-weight: 700; font-size: 19px; line-height: 1;
+  width: 2em; height: 2em; margin-top: 3px;
+  background: var(--lav-soft); color: var(--ink);
+  border: 2.5px solid var(--ink); border-radius: 50%;
+  font-family: var(--display); font-size: 19px; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.steps li > i::before { content: counter(s); }
+.steps li:nth-child(3n+2)::before { background: var(--mint-soft); }
+.steps li:nth-child(3n)::before { background: var(--butter-soft); }
 .steps b { font-weight: 700; }
 .steps span { display: block; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
 .aside { margin-top: 18px; font-size: 15.5px; color: var(--muted); }
 .callout {
-  margin-top: 24px;
-  border-left: 5px solid var(--lamp);
-  background: rgba(255, 196, 92, .09);
-  border-radius: 12px;
-  padding: 14px 18px;
+  margin-top: 22px;
+  background: var(--butter-soft);
+  border: 2px dashed var(--butter);
+  border-radius: 20px;
+  padding: 14px 20px;
   font-size: 16px;
 }
+.pop-in.in { animation: pop .6s ease-out; }
 
 /* 結尾 */
-.end { padding: 0 0 20px; }
+.end { padding: 0 0 26px; }
 .end-card {
-  border-radius: 28px;
-  padding: 44px 44px 48px;
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 20px 40px; align-items: center;
+  background: var(--lav-soft);
+  border: 3px solid var(--ink);
+  border-radius: 34px;
+  box-shadow: 0 8px 0 var(--lav);
+  padding: 40px 44px 46px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 20px 40px; align-items: center;
 }
-.end-text { display: grid; gap: 22px; justify-items: start; }
+.end-text { display: grid; gap: 20px; justify-items: start; }
 .end h2 { font-size: clamp(27px, 4vw, 40px); }
 .end p { max-width: 32em; }
-.end .ico { width: 100%; overflow: visible; }
+.nb { white-space: nowrap; }
 footer { color: var(--muted); font-size: 14.5px; line-height: 1.8; }
-footer .wrap { padding-top: 30px; padding-bottom: 44px; display: grid; gap: 10px; }
+footer .wrap { padding-top: 26px; padding-bottom: 44px; display: grid; gap: 10px; }
 footer strong { color: var(--ink); font-weight: 700; }
 
 @media (max-width: 860px) {
-  .story-grid { display: block; padding: 0; }
-  .intro-head { padding: 26px 22px 10px; }
-  .who { margin-bottom: 20px; }
-  h1 { font-size: clamp(30px, 8vw, 46px); }
-  .stage {
-    top: 0;
-    height: min(45svh, 440px); min-height: 290px;
-    z-index: 3;
-    overflow: clip;
-    background: linear-gradient(180deg, var(--night) 0%, var(--night) 88%, rgba(23, 19, 43, 0) 100%);
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "art" "body";
+    grid-template-rows: auto;
+    gap: 4px;
+    padding-top: 26px; padding-bottom: 22px;
   }
-  .stage::before {
-    content: ""; position: absolute; inset: 0;
-    background: radial-gradient(closest-side at 50% 46%, rgba(74, 58, 140, .55) 0%, rgba(74, 58, 140, 0) 100%);
-  }
-  .sky-neb { display: none; }
-  .scene { width: auto; height: calc(100% - 8px); }
-  .intro-body { min-height: 0; padding: 10px 22px 30px; }
-  .lede { margin-top: 4px; }
-  .steps-col { padding: 0 22px 90px; }
-  .steps-col > h2 { padding-top: 14px; }
-  .chapter { min-height: min(44svh, 400px); align-content: start; padding-top: 44px; }
-  .chapter-card { grid-template-columns: 104px minmax(0, 1fr); gap: 0 12px; padding: 12px 16px 14px 8px; }
-  .chapter-card h3 { font-size: 22px; }
-  .chapter-card p { font-size: 16px; }
-  .glass::before { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(150deg, rgba(58, 49, 104, .92) 0%, rgba(38, 31, 74, .92) 100%); }
-  .fore-in i.big { display: none; }
-  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  h1 { font-size: clamp(31px, 8.4vw, 46px); }
+  .art { max-width: 430px; margin: 0 auto; width: 100%; }
+  .lede { margin-top: 2px; }
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .tile { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 12px 16px 16px 10px; }
+  .tile .ico { grid-row: span 2; }
+  .tile h3 { align-self: end; font-size: 22px; margin-top: 0; }
+  .tile p { align-self: start; margin-top: 4px; }
+  .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
-  main section { padding-top: 54px; }
+  main section { padding-top: 48px; }
   .sheet { padding: 20px 20px 22px; }
   .go-note { max-width: none; }
-  .end-card { grid-template-columns: minmax(0, 1fr); padding: 28px 22px 32px; }
-  .end .ico { max-width: 200px; margin: 0 auto; order: -1; }
+  .end-card { grid-template-columns: minmax(0, 1fr); padding: 26px 22px 32px; }
+  .end-card svg { max-width: 170px; margin: 0 auto; order: -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-bob, .tw, .glow, .flame, .cat, .world, .hint::before { animation: none; }
-  .tilt, .cta, .chapter-card { transition: none; }
+  [class*="a-"], .pop-in.in { animation: none; }
+  .cta, .tile { transition: none; }
 }
 </style>
 </head>
 <body>
 
-<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#101742"/><stop offset=".6" stop-color="#2C3C8E"/><stop offset="1" stop-color="#6A57B0"/>
-  </linearGradient>
-  <radialGradient id="gBall" cx=".36" cy=".3" r=".75">
-    <stop offset="0" stop-color="#F6FFFC"/><stop offset=".28" stop-color="#A6F0E2"/><stop offset=".62" stop-color="#4FA9C4"/><stop offset="1" stop-color="#3B3F96"/>
-  </radialGradient>
-  <radialGradient id="gGlow" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#A6F0E2" stop-opacity=".6"/><stop offset=".5" stop-color="#7FD9D0" stop-opacity=".2"/><stop offset="1" stop-color="#7FD9D0" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="gFlare" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".25" stop-color="#D8FFF7" stop-opacity=".7"/><stop offset=".6" stop-color="#A6F0E2" stop-opacity=".22"/><stop offset="1" stop-color="#A6F0E2" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="gLamp" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#FFD98A" stop-opacity=".55"/><stop offset=".55" stop-color="#FFC45C" stop-opacity=".16"/><stop offset="1" stop-color="#FFC45C" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="gFloorLight" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#B8F3E6" stop-opacity=".5"/><stop offset="1" stop-color="#B8F3E6" stop-opacity="0"/>
-  </radialGradient>
-  <linearGradient id="gCloth" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#3E3379"/><stop offset=".45" stop-color="#2D2459"/><stop offset="1" stop-color="#1E1840"/>
-  </linearGradient>
-  <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFE9B0"/><stop offset="1" stop-color="#FFB84A"/>
-  </linearGradient>
-  <linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F3E2C2"/>
-  </linearGradient>
-  <linearGradient id="gCardBack" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#4A3D8F"/><stop offset="1" stop-color="#2A2160"/>
-  </linearGradient>
-  <linearGradient id="gPot" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#D98058"/><stop offset="1" stop-color="#A9552F"/>
-  </linearGradient>
-  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#F2C879"/><stop offset="1" stop-color="#B98A32"/>
-  </linearGradient>
-  <linearGradient id="gRose" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#D9728E"/><stop offset="1" stop-color="#A84D69"/>
-  </linearGradient>
-  <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#5FB5A6"/><stop offset="1" stop-color="#3B8578"/>
-  </linearGradient>
-  <filter id="fSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
-</defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="cBall" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#D6F7EF"/><stop offset=".68" stop-color="#B5D3FA"/><stop offset="1" stop-color="#B7A2F3"/>
+    </radialGradient>
+    <radialGradient id="cGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#C8F5EA" stop-opacity=".95"/><stop offset=".6" stop-color="#DDF6F0" stop-opacity=".5"/><stop offset="1" stop-color="#DDF6F0" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="star4" viewBox="-10 -10 20 20"><path d="M0,-10 C1.6,-3.4 3.4,-1.6 10,0 C3.4,1.6 1.6,3.4 0,10 C-1.6,3.4 -3.4,1.6 -10,0 C-3.4,-1.6 -1.6,-3.4 0,-10 Z"/></symbol>
+  </defs>
 </svg>
-
-<div class="sky" aria-hidden="true"><i class="sky-neb"></i><i class="sky-far"></i><i class="sky-near"></i></div>
-
-<div class="page">
 
 <div class="draft" role="note">
   <div class="wrap"><strong>測試版，研究還沒開始招募，請先不要轉發。</strong>黃色虛線框是還沒補上的內容：研究平台網址、聯絡方式、倫理審查核可字樣。</div>
 </div>
 
-<header class="story">
-  <div class="story-grid">
-    <div class="intro-head">
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-head">
       <p class="who"><b>研究參與邀請</b><span>國立陽明交通大學管理科學系</span></p>
       <h1>這間小房間，<br>看得見<em>未來的你</em>。</h1>
     </div>
 
-    <div class="stage">
-      <div class="scene" id="scene" role="img" aria-label="一間夜晚的小房間：圓桌上有一顆發光的水晶球，上方浮著三張寫著一、二、三的卡片，中間那張亮著。房間裡有扶手椅、落地燈、窗外的月亮，還有一隻睡著的貓。">
-        <div class="cam">
-          <div class="world">
-            <div class="ly ly-shell"><div class="ly-in">
-              <svg class="ly-svg s-shell" viewBox="0 0 840 900" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="420.0" cy="660.0" rx="350" ry="150" fill="#05030F" opacity=".5" filter="url(#fSoft)"/>
-              <polygon points="25.6,584.3 420.0,812.0 420.0,836.2 25.6,608.5" fill="#8A5B3D" />
-              <polygon points="814.4,584.3 420.0,812.0 420.0,836.2 814.4,608.5" fill="#6B432C" />
-              <polygon points="420.0,356.6 814.4,584.3 420.0,812.0 25.6,584.3" fill="#C28B5E" />
-              <line x1="381.9" y1="394.0" x2="762.9" y2="614.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="343.8" y1="416.0" x2="724.8" y2="636.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="305.7" y1="438.0" x2="686.7" y2="658.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="267.6" y1="460.0" x2="648.6" y2="680.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="229.5" y1="482.0" x2="610.5" y2="702.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="191.4" y1="504.0" x2="572.4" y2="724.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="153.3" y1="526.0" x2="534.3" y2="746.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="115.2" y1="548.0" x2="496.2" y2="768.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="77.1" y1="570.0" x2="458.1" y2="790.0" stroke="#A8744C" stroke-width="1.2" opacity=".7"/>
-              <line x1="515.3" y1="427.0" x2="477.2" y2="449.0" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="618.1" y1="530.4" x2="580.0" y2="552.4" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="500.0" y1="506.2" x2="461.9" y2="528.2" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="595.3" y1="605.2" x2="557.2" y2="627.2" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="389.5" y1="530.4" x2="351.4" y2="552.4" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="439.1" y1="603.0" x2="400.9" y2="625.0" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="503.8" y1="684.4" x2="465.7" y2="706.4" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="237.1" y1="574.4" x2="199.0" y2="596.4" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="366.7" y1="693.2" x2="328.5" y2="715.2" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <line x1="244.7" y1="666.8" x2="206.6" y2="688.8" stroke="#A8744C" stroke-width="1.2" opacity=".6"/>
-              <polygon points="25.6,267.5 38.9,275.2 38.9,592.0 25.6,584.3" fill="#372C63" />
-              <polygon points="433.3,47.5 38.9,275.2 38.9,592.0 433.3,364.3" fill="#4B3F80" />
-              <polygon points="420.0,39.8 433.3,47.5 38.9,275.2 25.6,267.5" fill="#7E6BC4" />
-              <polygon points="420.0,55.2 801.1,275.2 801.1,592.0 420.0,372.0" fill="#40356F" />
-              <polygon points="814.4,267.5 801.1,275.2 801.1,592.0 814.4,584.3" fill="#2F2556" />
-              <polygon points="433.3,47.5 814.4,267.5 801.1,275.2 420.0,55.2" fill="#7E6BC4" />
-              <polygon points="420.0,352.2 38.9,572.2 38.9,592.0 420.0,372.0" fill="#31275A" />
-              <polygon points="420.0,352.2 801.1,572.2 801.1,592.0 420.0,372.0" fill="#2A214E" />
-              <line x1="420.0" y1="372.0" x2="420.0" y2="55.2" stroke="#2A214E" stroke-width="2" />
-              <polygon points="508.4,146.7 666.9,238.2 666.9,408.1 508.4,316.6" fill="#8E7AD6" />
-              <clipPath id="cWin"><polygon points="515.3,158.6 660.1,242.2 660.1,396.2 515.3,312.6"/></clipPath>
-              <g clip-path="url(#cWin)">
-              <rect x="480" y="80" width="260" height="330" fill="url(#gSky)"/>
-              <circle cx="616.2" cy="265.3" r="30" fill="#FFF3C4" opacity=".16"/>
-              <mask id="mMoon"><rect x="400" y="0" width="400" height="500" fill="#000"/><circle cx="616.2" cy="265.3" r="19" fill="#fff"/><circle cx="625.2" cy="259.3" r="16" fill="#000"/></mask>
-              <rect x="400" y="0" width="400" height="500" fill="#FFF0B8" mask="url(#mMoon)"/>
-              <circle class="tw" style="animation-delay:0.00s" cx="530.5" cy="189.4" r="1.6" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:0.37s" cx="553.4" cy="246.6" r="1.2" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:0.74s" cx="576.2" cy="220.2" r="1.9" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:1.11s" cx="538.1" cy="281.8" r="1.3" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:1.48s" cx="587.7" cy="297.2" r="1.5" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:1.85s" cx="637.2" cy="347.8" r="1.7" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:2.22s" cx="644.8" cy="251.0" r="1.2" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:2.59s" cx="606.7" cy="343.4" r="1.1" fill="#FFFFFF"/>
-              <circle class="tw" style="animation-delay:2.96s" cx="564.8" cy="323.6" r="1.4" fill="#FFFFFF"/>
-              </g>
-              <polygon points="585.0,198.9 590.3,201.9 590.3,355.9 585.0,352.9" fill="#8E7AD6" />
-              <polygon points="515.3,225.9 660.1,309.5 660.1,315.7 515.3,232.1" fill="#8E7AD6" />
-              <polygon points="489.7,319.9 661.2,418.9 661.2,425.5 489.7,326.5" fill="#7462BD" />
-              <polygon points="673.4,411.8 661.2,418.9 661.2,425.5 673.4,418.4" fill="#5E4EA3" />
-              <polygon points="501.9,312.8 673.4,411.8 661.2,418.9 489.7,319.9" fill="#A696E6" />
-              <polygon points="206.6,291.0 235.2,307.5 235.2,313.7 206.6,297.2" fill="#8A5B3D" />
-              <polygon points="372.4,228.3 235.2,307.5 235.2,313.7 372.4,234.5" fill="#6B432C" />
-              <polygon points="343.8,211.8 372.4,228.3 235.2,307.5 206.6,291.0" fill="#B9825A" />
-              <polygon points="330.5,181.3 349.5,192.3 349.5,234.1 330.5,223.1" fill="#D9728E" />
-              <polygon points="360.2,186.1 349.5,192.3 349.5,234.1 360.2,227.9" fill="#00000022" />
-              <polygon points="341.1,175.1 360.2,186.1 349.5,192.3 330.5,181.3" fill="#D9728E" />
-              <polygon points="360.2,186.1 349.5,192.3 349.5,234.1 360.2,227.9" fill="#D9728E" />
-              <polygon points="360.2,186.1 349.5,192.3 349.5,234.1 360.2,227.9" fill="#1B1238" opacity=".22"/>
-              <polygon points="320.9,180.2 340.0,191.2 340.0,239.6 320.9,228.6" fill="#F2C879" />
-              <polygon points="348.4,186.3 340.0,191.2 340.0,239.6 348.4,234.7" fill="#00000022" />
-              <polygon points="329.3,175.3 348.4,186.3 340.0,191.2 320.9,180.2" fill="#F2C879" />
-              <polygon points="348.4,186.3 340.0,191.2 340.0,239.6 348.4,234.7" fill="#F2C879" />
-              <polygon points="348.4,186.3 340.0,191.2 340.0,239.6 348.4,234.7" fill="#1B1238" opacity=".22"/>
-              <polygon points="308.4,198.4 327.4,209.4 327.4,246.8 308.4,235.8" fill="#5FB5A6" />
-              <polygon points="338.8,202.8 327.4,209.4 327.4,246.8 338.8,240.2" fill="#00000022" />
-              <polygon points="319.8,191.8 338.8,202.8 327.4,209.4 308.4,198.4" fill="#5FB5A6" />
-              <polygon points="338.8,202.8 327.4,209.4 327.4,246.8 338.8,240.2" fill="#5FB5A6" />
-              <polygon points="338.8,202.8 327.4,209.4 327.4,246.8 338.8,240.2" fill="#1B1238" opacity=".22"/>
-              <polygon points="299.6,196.9 318.6,207.9 318.6,251.9 299.6,240.9" fill="#8E7AD6" />
-              <polygon points="326.3,203.5 318.6,207.9 318.6,251.9 326.3,247.5" fill="#00000022" />
-              <polygon points="307.2,192.5 326.3,203.5 318.6,207.9 299.6,196.9" fill="#8E7AD6" />
-              <polygon points="326.3,203.5 318.6,207.9 318.6,251.9 326.3,247.5" fill="#8E7AD6" />
-              <polygon points="326.3,203.5 318.6,207.9 318.6,251.9 326.3,247.5" fill="#1B1238" opacity=".22"/>
-              <polygon points="288.5,207.7 307.6,218.7 307.6,258.3 288.5,247.3" fill="#E9E1F7" />
-              <polygon points="317.5,212.9 307.6,218.7 307.6,258.3 317.5,252.5" fill="#00000022" />
-              <polygon points="298.4,201.9 317.5,212.9 307.6,218.7 288.5,207.7" fill="#E9E1F7" />
-              <polygon points="317.5,212.9 307.6,218.7 307.6,258.3 317.5,252.5" fill="#E9E1F7" />
-              <polygon points="317.5,212.9 307.6,218.7 307.6,258.3 317.5,252.5" fill="#1B1238" opacity=".22"/>
-              <polygon points="276.0,203.9 295.0,214.9 295.0,265.5 276.0,254.5" fill="#C96F4A" />
-              <polygon points="306.4,208.3 295.0,214.9 295.0,265.5 306.4,258.9" fill="#00000022" />
-              <polygon points="287.4,197.3 306.4,208.3 295.0,214.9 276.0,203.9" fill="#C96F4A" />
-              <polygon points="306.4,208.3 295.0,214.9 295.0,265.5 306.4,258.9" fill="#C96F4A" />
-              <polygon points="306.4,208.3 295.0,214.9 295.0,265.5 306.4,258.9" fill="#1B1238" opacity=".22"/>
-              <path d="M243.5,267.1 L243.5,281.1 A10.8,6.2 0 0 0 265.0,281.1 L265.0,267.1 Z" fill="url(#gPot)"/>
-              <ellipse cx="254.2" cy="267.1" rx="10.8" ry="6.2" fill="#7A4A2E" />
-              <ellipse cx="254.2" cy="254.1" rx="5" ry="14" fill="#5FB5A6" transform="rotate(-38 254.2 267.1)"/>
-              <ellipse cx="254.2" cy="254.1" rx="5" ry="14" fill="#5FB5A6" transform="rotate(-8 254.2 267.1)"/>
-              <ellipse cx="254.2" cy="254.1" rx="5" ry="14" fill="#5FB5A6" transform="rotate(26 254.2 267.1)"/>
-              <polygon points="177.7,246.2 75.5,305.1 75.5,427.4 177.7,368.5" fill="#F2C879" />
-              <polygon points="172.3,255.4 80.9,308.2 80.9,418.2 172.3,365.4" fill="#1C1746" />
-              <path d="M160.9,279.6 L141.8,312.6 L145.6,336.8 L119.0,361.0 L99.9,345.6 L96.1,391.8 L130.4,376.4" fill="none" stroke="#F2C879" stroke-width="1.2" opacity=".7"/>
-              <circle class="tw" style="animation-delay:0.0s" cx="160.9" cy="279.6" r="2.6" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:0.5s" cx="141.8" cy="312.6" r="1.8" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:1.0s" cx="145.6" cy="336.8" r="1.8" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:1.5s" cx="119.0" cy="361.0" r="2.6" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:2.0s" cx="99.9" cy="345.6" r="1.8" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:2.5s" cx="96.1" cy="391.8" r="1.8" fill="#FFF3C4"/>
-              <circle class="tw" style="animation-delay:3.0s" cx="130.4" cy="376.4" r="2.6" fill="#FFF3C4"/>
-              <path d="M400.9,87.3 L392.4,97.3 L383.8,106.6 L375.2,114.4 L366.7,120.3 L358.1,124.3 L349.5,126.4 L340.9,127.0 L332.4,126.9 L323.8,136.9 L315.2,146.2 L306.6,154.0 L298.1,159.9 L289.5,163.9 L280.9,166.0 L272.3,166.6 L263.8,166.5 L255.2,176.5 L246.6,185.8 L238.0,193.6 L229.5,199.5 L220.9,203.5 L212.3,205.6 L203.8,206.2 L195.2,206.1 L186.6,216.1 L178.0,225.4 L169.5,233.2 L160.9,239.1 L152.3,243.1 L143.7,245.2 L135.2,245.8 L126.6,245.7 L118.0,255.7 L109.4,265.0 L100.9,272.8 L92.3,278.7 L83.7,282.7 L75.1,284.8 L66.6,285.4 L58.0,285.3" fill="none" stroke="#1B1438" stroke-width="1.4"/>
-              <circle cx="400.9" cy="91.3" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.00s" cx="400.9" cy="91.3" r="3.6" fill="#FFD98A"/>
-              <circle cx="366.7" cy="124.3" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.92s" cx="366.7" cy="124.3" r="3.6" fill="#F29CB0"/>
-              <circle cx="332.4" cy="130.9" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.84s" cx="332.4" cy="130.9" r="3.6" fill="#A6F0E2"/>
-              <circle cx="298.1" cy="163.9" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.76s" cx="298.1" cy="163.9" r="3.6" fill="#FFD98A"/>
-              <circle cx="263.8" cy="170.5" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.68s" cx="263.8" cy="170.5" r="3.6" fill="#FFD98A"/>
-              <circle cx="229.5" cy="203.5" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.60s" cx="229.5" cy="203.5" r="3.6" fill="#F29CB0"/>
-              <circle cx="195.2" cy="210.1" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.52s" cx="195.2" cy="210.1" r="3.6" fill="#A6F0E2"/>
-              <circle cx="160.9" cy="243.1" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.44s" cx="160.9" cy="243.1" r="3.6" fill="#FFD98A"/>
-              <circle cx="126.6" cy="249.7" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.36s" cx="126.6" cy="249.7" r="3.6" fill="#FFD98A"/>
-              <circle cx="92.3" cy="282.7" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.28s" cx="92.3" cy="282.7" r="3.6" fill="#F29CB0"/>
-              <circle cx="58.0" cy="289.3" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.20s" cx="58.0" cy="289.3" r="3.6" fill="#A6F0E2"/>
-              <path d="M439.1,87.3 L447.6,97.3 L456.2,106.6 L464.8,114.4 L473.3,120.3 L481.9,124.3 L490.5,126.4 L499.1,127.0 L507.6,126.9 L516.2,136.9 L524.8,146.2 L533.4,154.0 L541.9,159.9 L550.5,163.9 L559.1,166.0 L567.7,166.6 L576.2,166.5 L584.8,176.5 L593.4,185.8 L602.0,193.6 L610.5,199.5 L619.1,203.5 L627.7,205.6 L636.2,206.2 L644.8,206.1 L653.4,216.1 L662.0,225.4 L670.5,233.2 L679.1,239.1 L687.7,243.1 L696.3,245.2 L704.8,245.8 L713.4,245.7 L722.0,255.7 L730.6,265.0 L739.1,272.8 L747.7,278.7 L756.3,282.7 L764.9,284.8 L773.4,285.4 L782.0,285.3" fill="none" stroke="#1B1438" stroke-width="1.4"/>
-              <circle cx="439.1" cy="91.3" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.30s" cx="439.1" cy="91.3" r="3.6" fill="#FFD98A"/>
-              <circle cx="473.3" cy="124.3" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.22s" cx="473.3" cy="124.3" r="3.6" fill="#F29CB0"/>
-              <circle cx="507.6" cy="130.9" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.14s" cx="507.6" cy="130.9" r="3.6" fill="#A6F0E2"/>
-              <circle cx="541.9" cy="163.9" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.06s" cx="541.9" cy="163.9" r="3.6" fill="#FFD98A"/>
-              <circle cx="576.2" cy="170.5" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.98s" cx="576.2" cy="170.5" r="3.6" fill="#FFD98A"/>
-              <circle cx="610.5" cy="203.5" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.90s" cx="610.5" cy="203.5" r="3.6" fill="#F29CB0"/>
-              <circle cx="644.8" cy="210.1" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.82s" cx="644.8" cy="210.1" r="3.6" fill="#A6F0E2"/>
-              <circle cx="679.1" cy="243.1" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.74s" cx="679.1" cy="243.1" r="3.6" fill="#FFD98A"/>
-              <circle cx="713.4" cy="249.7" r="9" fill="#FFD98A" opacity=".18"/>
-              <circle class="tw" style="animation-delay:2.66s" cx="713.4" cy="249.7" r="3.6" fill="#FFD98A"/>
-              <circle cx="747.7" cy="282.7" r="9" fill="#F29CB0" opacity=".18"/>
-              <circle class="tw" style="animation-delay:0.58s" cx="747.7" cy="282.7" r="3.6" fill="#F29CB0"/>
-              <circle cx="782.0" cy="289.3" r="9" fill="#A6F0E2" opacity=".18"/>
-              <circle class="tw" style="animation-delay:1.50s" cx="782.0" cy="289.3" r="3.6" fill="#A6F0E2"/>
-              <circle class="glow slow" cx="713.4" cy="374.2" r="118" fill="url(#gLamp)"/>
-              <ellipse cx="420.0" cy="618.4" rx="185.9" ry="107.3" fill="#6A2748" />
-              <ellipse cx="420.0" cy="618.4" rx="172.4" ry="99.6" fill="#8C3559" />
-              <ellipse cx="420.0" cy="618.4" rx="137.4" ry="79.3" fill="none" stroke="#F2C879" stroke-width="1.6" stroke-dasharray="3 6" opacity=".9"/>
-              <ellipse cx="420.0" cy="618.4" rx="118.6" ry="68.4" fill="#7A2D4F" />
-              <ellipse cx="497.8" cy="695.9" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="420.3" cy="708.0" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="342.6" cy="696.1" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="285.7" cy="663.3" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="264.8" cy="618.6" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="285.5" cy="573.7" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="342.2" cy="540.9" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="419.7" cy="528.8" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="497.4" cy="540.7" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="554.3" cy="573.5" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="575.2" cy="618.2" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              <ellipse cx="554.5" cy="663.1" rx="4.2" ry="2.4" fill="#F2C879" opacity=".85"/>
-              </svg>
-            </div></div>
-            <div class="ly ly-furn"><div class="ly-in">
-              <svg class="ly-svg s-furn" viewBox="0 0 840 900" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="477.9,398.0 611.3,475.0 611.3,534.4 477.9,457.4" fill="#8A5B3D" />
-              <polygon points="653.2,450.8 611.3,475.0 611.3,534.4 653.2,510.2" fill="#6B432C" />
-              <polygon points="519.8,373.8 653.2,450.8 611.3,475.0 477.9,398.0" fill="#B67E55" />
-              <polygon points="482.5,407.2 543.1,442.2 543.1,488.4 482.5,453.4" fill="#9A6746" />
-              <polygon points="546.1,443.9 606.7,478.9 606.7,525.1 546.1,490.1" fill="#9A6746" />
-              <circle cx="537.7" cy="458.9" r="2.6" fill="#F2C879"/>
-              <circle cx="551.5" cy="466.8" r="2.6" fill="#F2C879"/>
-              <polygon points="527.8,409.2 562.1,429.0 562.1,435.1 527.8,415.3" fill="#6D5BB5" />
-              <polygon points="585.8,415.3 562.1,429.0 562.1,435.1 585.8,421.5" fill="#57479A" />
-              <polygon points="551.5,395.5 585.8,415.3 562.1,429.0 527.8,409.2" fill="#8E7AD6" />
-              <polygon points="530.9,403.9 561.4,421.5 561.4,427.2 530.9,409.6" fill="#C97389" />
-              <polygon points="582.3,409.4 561.4,421.5 561.4,427.2 582.3,415.1" fill="#A85A70" />
-              <polygon points="551.8,391.8 582.3,409.4 561.4,421.5 530.9,403.9" fill="#F29CB0" />
-              <polygon points="533.9,399.9 560.6,415.3 560.6,420.6 533.9,405.2" fill="#C99C4E" />
-              <polygon points="579.7,404.3 560.6,415.3 560.6,420.6 579.7,409.6" fill="#A67C36" />
-              <polygon points="553.0,388.9 579.7,404.3 560.6,415.3 533.9,399.9" fill="#F2C879" />
-              <path d="M582.6,412.7 L582.6,436.9 A7.0,4.0 0 0 0 596.6,436.9 L596.6,412.7 Z" fill="#E9DCC0"/>
-              <ellipse cx="589.6" cy="412.7" rx="7.0" ry="4.0" fill="#FFF8E8" />
-              <circle class="glow" cx="589.6" cy="403.7" r="16" fill="url(#gLamp)"/>
-              <path class="flame" style="animation-delay:0.0s" d="M589.6,396.7 C594.6,404.7 593.6,411.7 589.6,411.7 C585.6,411.7 584.6,404.7 589.6,396.7 Z" fill="#FFC45C"/>
-              <path d="M597.8,429.9 L597.8,445.7 A7.0,4.0 0 0 0 611.8,445.7 L611.8,429.9 Z" fill="#E9DCC0"/>
-              <ellipse cx="604.8" cy="429.9" rx="7.0" ry="4.0" fill="#FFF8E8" />
-              <circle class="glow" cx="604.8" cy="420.9" r="16" fill="url(#gLamp)"/>
-              <path class="flame" style="animation-delay:0.7s" d="M604.8,413.9 C609.8,421.9 608.8,428.9 604.8,428.9 C600.8,428.9 599.8,421.9 604.8,413.9 Z" fill="#FFC45C"/>
-              <path d="M611.1,422.6 L611.1,453.4 A7.0,4.0 0 0 0 625.2,453.4 L625.2,422.6 Z" fill="#E9DCC0"/>
-              <ellipse cx="618.1" cy="422.6" rx="7.0" ry="4.0" fill="#FFF8E8" />
-              <circle class="glow" cx="618.1" cy="413.6" r="16" fill="url(#gLamp)"/>
-              <path class="flame" style="animation-delay:1.4s" d="M618.1,406.6 C623.1,414.6 622.1,421.6 618.1,421.6 C614.1,421.6 613.1,414.6 618.1,406.6 Z" fill="#FFC45C"/>
-              <path d="M690.8,576.6 L690.8,581.0 A22.6,13.1 0 0 0 736.0,581.0 L736.0,576.6 Z" fill="#2A214E"/>
-              <ellipse cx="713.4" cy="576.6" rx="22.6" ry="13.1" fill="#3A2F6B" />
-              <polygon points="709.6,394.0 713.4,396.2 713.4,578.8 709.6,576.6" fill="#3A2F6B" />
-              <polygon points="717.2,394.0 713.4,396.2 713.4,578.8 717.2,576.6" fill="#2A214E" />
-              <polygon points="713.4,391.8 717.2,394.0 713.4,396.2 709.6,394.0" fill="#4B3F80" />
-              <path d="M696.4,350.0 L679.4,394.0 A34,12 0 0 0 747.4,394.0 L730.4,350.0 A17,6 0 0 0 696.4,350.0 Z" fill="url(#gShade)"/>
-              <ellipse cx="713.4" cy="350.0" rx="17" ry="6" fill="#FFF3C4"/>
-              <polygon points="122.8,451.2 147.5,465.5 147.5,584.3 122.8,570.0" fill="#C98F38" />
-              <polygon points="242.8,410.5 147.5,465.5 147.5,584.3 242.8,529.3" fill="#A8722A" />
-              <polygon points="218.0,396.2 242.8,410.5 147.5,465.5 122.8,451.2" fill="#E7B45A" />
-              <polygon points="147.5,540.3 214.2,578.8 214.2,622.8 147.5,584.3" fill="#C98F38" />
-              <polygon points="309.5,523.8 214.2,578.8 214.2,622.8 309.5,567.8" fill="#A8722A" />
-              <polygon points="242.8,485.3 309.5,523.8 214.2,578.8 147.5,540.3" fill="#E7B45A" />
-              <polygon points="225.7,468.8 292.3,507.3 292.3,533.7 225.7,495.2" fill="#C98F38" />
-              <polygon points="309.5,497.4 292.3,507.3 292.3,533.7 309.5,523.8" fill="#A8722A" />
-              <polygon points="242.8,458.9 309.5,497.4 292.3,507.3 225.7,468.8" fill="#E7B45A" />
-              <polygon points="174.2,514.8 231.4,547.8 231.4,560.1 174.2,527.1" fill="#C97389" />
-              <polygon points="280.9,519.2 231.4,547.8 231.4,560.1 280.9,531.5" fill="#A85A70" />
-              <polygon points="223.8,486.2 280.9,519.2 231.4,547.8 174.2,514.8" fill="#F29CB0" />
-              <polygon points="147.5,513.9 214.2,552.4 214.2,578.8 147.5,540.3" fill="#C98F38" />
-              <polygon points="231.4,542.5 214.2,552.4 214.2,578.8 231.4,568.9" fill="#A8722A" />
-              <polygon points="164.7,504.0 231.4,542.5 214.2,552.4 147.5,513.9" fill="#E7B45A" />
-              <path d="M78.7,560.1 L78.7,597.5 A26.9,15.6 0 0 0 132.6,597.5 L132.6,560.1 Z" fill="url(#gPot)"/>
-              <ellipse cx="105.6" cy="560.1" rx="26.9" ry="15.6" fill="#6E3F25" />
-              <ellipse cx="105.6" cy="530.1" rx="10.2" ry="30.0" fill="#3F8F7C" transform="rotate(-58 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="509.1" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(-58 105.6 560.1)"/>
-              <ellipse cx="105.6" cy="521.1" rx="13.3" ry="39.0" fill="#4FA890" transform="rotate(-30 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="493.8" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(-30 105.6 560.1)"/>
-              <ellipse cx="105.6" cy="514.1" rx="15.6" ry="46.0" fill="#3F8F7C" transform="rotate(-6 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="481.9" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(-6 105.6 560.1)"/>
-              <ellipse cx="105.6" cy="520.1" rx="13.6" ry="40.0" fill="#5FB5A6" transform="rotate(20 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="492.1" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(20 105.6 560.1)"/>
-              <ellipse cx="105.6" cy="529.1" rx="10.5" ry="31.0" fill="#3F8F7C" transform="rotate(48 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="507.4" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(48 105.6 560.1)"/>
-              <ellipse cx="105.6" cy="538.1" rx="7.5" ry="22.0" fill="#4FA890" transform="rotate(72 105.6 560.1)"/>
-              <line x1="105.6" y1="560.1" x2="105.6" y2="522.7" stroke="#2D6E5F" stroke-width="1.2" transform="rotate(72 105.6 560.1)"/>
-              </svg>
-            </div></div>
-            <div class="ly ly-mid"><div class="ly-in">
-              <svg class="ly-svg s-mid" viewBox="0 0 840 900" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="420.0" cy="618.4" rx="156.3" ry="90.2" fill="url(#gFloorLight)" class="glow" id="floorGlow"/>
-              <path d="M352.6,561.2 L352.6,618.4 A67.4,38.9 0 0 0 487.4,618.4 L487.4,561.2 Z" fill="url(#gCloth)"/>
-              <ellipse cx="420.0" cy="561.2" rx="67.4" ry="38.9" fill="#3A2F6B" />
-              <path d="M352.6,611.4 A67.4,38.9 0 0 0 487.4,611.4" fill="none" stroke="#F2C879" stroke-width="2" stroke-dasharray="2 5"/>
-              <ellipse cx="420.0" cy="561.2" rx="63.4" ry="36.4" fill="none" stroke="#F2C879" stroke-width="1.5" opacity=".8"/>
-              <ellipse class="glow" cx="420.0" cy="561.2" rx="53.9" ry="31.1" fill="url(#gFloorLight)"/>
-              <path d="M397.4,550.6 L397.4,561.2 A22.6,13.1 0 0 0 442.6,561.2 L442.6,550.6 Z" fill="url(#gGold)"/>
-              <ellipse cx="420.0" cy="550.6" rx="22.6" ry="13.1" fill="#F7D995" />
-              <circle id="ballGlow" class="glow" cx="420.0" cy="513.7" r="133.3" fill="url(#gGlow)"/>
-              <circle id="flare" cx="420.0" cy="513.7" r="146.2" fill="url(#gFlare)" opacity="0"/>
-              <circle cx="420.0" cy="513.7" r="43.0" fill="url(#gBall)"/>
-              <ellipse cx="404.5" cy="495.6" rx="11.2" ry="6.5" fill="#FFFFFF" opacity=".75" transform="rotate(-32 404.5 495.6)"/>
-              <path d="M393.3,531.7 Q420.0,555.8 450.1,526.6" fill="none" stroke="#DFFFF8" stroke-opacity=".35" stroke-width="3.0" stroke-linecap="round"/>
-              <path class="tw" style="animation-delay:0.2s" d="M425.2,509.4 L427.6,515.6 L433.8,518.0 L427.6,520.4 L425.2,526.6 L422.8,520.4 L416.6,518.0 L422.8,515.6 Z" fill="#FFFFFF"/>
-              <path class="tw" style="animation-delay:1.1s" d="M408.0,521.4 L409.4,525.1 L413.1,526.6 L409.4,528.0 L408.0,531.7 L406.5,528.0 L402.8,526.6 L406.5,525.1 Z" fill="#FFFFFF"/>
-              <path class="tw" style="animation-delay:1.9s" d="M438.1,500.8 L439.3,503.9 L442.4,505.1 L439.3,506.3 L438.1,509.4 L436.9,506.3 L433.8,505.1 L436.9,503.9 Z" fill="#FFFFFF"/>
-              </svg>
-            </div></div>
-            <div class="ly ly-front"><div class="ly-in">
-              <svg class="ly-svg s-front" viewBox="0 0 840 900" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path d="M199.2,642.8 L199.2,656.9 A47.4,27.4 0 0 0 294.0,656.9 L294.0,642.8 Z" fill="url(#gTeal)"/>
-              <ellipse cx="246.6" cy="642.8" rx="47.4" ry="27.4" fill="#6FC4B4" />
-              <ellipse cx="246.6" cy="642.8" rx="29.4" ry="17.0" fill="none" stroke="#3B8578" stroke-width="1.2" stroke-dasharray="2 4"/>
-              <g class="cat">
-              <path d="M214.6,639.8 C198.6,643.8 204.6,657.8 238.6,653.8" fill="none" stroke="#E9A261" stroke-width="8" stroke-linecap="round"/>
-              <ellipse cx="244.6" cy="633.8" rx="31" ry="18" fill="#F4C58B"/>
-              <path d="M232.6,617.8 q3,7 0,13 M242.6,615.8 q3,8 0,14 M252.6,616.8 q3,7 0,12" fill="none" stroke="#E9A261" stroke-width="3" stroke-linecap="round"/>
-              <polygon points="255.6,629.8 258.6,617.8 265.6,626.8" fill="#F4C58B"/>
-              <polygon points="268.6,626.8 275.6,618.8 277.6,630.8" fill="#F4C58B"/>
-              <circle cx="266.6" cy="636.8" r="12.5" fill="#F7D2A0"/>
-              <path d="M259.6,636.8 q2.5,3 5,0 M268.6,636.8 q2.5,3 5,0" fill="none" stroke="#5A3A22" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M266.1,640.8 l-1.6,-1.8 h3.2 Z" fill="#D9728E"/>
-              </g>
-              <path d="M375.8,698.0 L375.8,713.0 A44.2,25.5 0 0 0 464.2,713.0 L464.2,698.0 Z" fill="url(#gRose)"/>
-              <ellipse cx="420.0" cy="698.0" rx="44.2" ry="25.5" fill="#E890A8" />
-              <ellipse cx="420.0" cy="698.0" rx="27.4" ry="15.8" fill="none" stroke="#A84D69" stroke-width="1.2" stroke-dasharray="2 4"/>
-              <ellipse cx="420.0" cy="698.0" rx="5" ry="3" fill="#A84D69"/>
-              </svg>
-            </div></div>
-            <div class="ly ly-cards"><div class="ly-in" aria-hidden="true">
-              <div class="paper" id="paper">
-                <svg viewBox="0 0 74 96" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="1" width="72" height="94" rx="6" fill="url(#gCard)" stroke="#CDB98F" stroke-width="1.5"/>
-                  <rect class="pl" x="11" y="16" width="52" height="5" rx="2.5" fill="#8E7BD0"/>
-                  <rect class="pl" x="11" y="30" width="44" height="5" rx="2.5" fill="#8E7BD0"/>
-                  <rect class="pl" x="11" y="44" width="50" height="5" rx="2.5" fill="#8E7BD0"/>
-                  <rect class="pl" x="11" y="58" width="38" height="5" rx="2.5" fill="#8E7BD0"/>
-                  <rect class="pl" x="11" y="72" width="46" height="5" rx="2.5" fill="#8E7BD0"/>
-                </svg>
-              </div>
-              <div class="fc fc1"><div class="fc-bob"><div class="fc-in">
-                <div class="fc-face fc-front"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x=".75" y=".75" width="58.5" height="86.5" rx="7" fill="url(#gCard)" stroke="#CDB98F" stroke-width="1.5"/><rect x="5" y="5" width="50" height="78" rx="4" fill="none" stroke="#B79A5E" stroke-dasharray="2 3"/><path d="M30,16 L32.9,23.1 L40,26 L32.9,28.9 L30,36 L27.1,28.9 L20,26 L27.1,23.1 Z" fill="#8E7BD0"/><text x="30" y="70" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="21" fill="#3A2C66">一</text></svg></div>
-                <div class="fc-face fc-back"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x=".75" y=".75" width="58.5" height="86.5" rx="7" fill="url(#gCardBack)" stroke="#F2C879" stroke-width="1.5"/><rect x="5" y="5" width="50" height="78" rx="4" fill="none" stroke="#F2C879" stroke-opacity=".6" stroke-dasharray="2 3"/><circle cx="30" cy="44" r="13" fill="none" stroke="#F2C879" stroke-width="1.2"/><path d="M30,33 L32.6,41.4 L41,44 L32.6,46.6 L30,55 L27.4,46.6 L19,44 L27.4,41.4 Z" fill="#F2C879"/><circle cx="14" cy="16" r="1.6" fill="#F2C879"/><circle cx="46" cy="16" r="1.6" fill="#F2C879"/><circle cx="14" cy="72" r="1.6" fill="#F2C879"/><circle cx="46" cy="72" r="1.6" fill="#F2C879"/></svg></div>
-              </div></div></div>
-              <div class="fc fc3"><div class="fc-bob"><div class="fc-in">
-                <div class="fc-face fc-front"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x=".75" y=".75" width="58.5" height="86.5" rx="7" fill="url(#gCard)" stroke="#CDB98F" stroke-width="1.5"/><rect x="5" y="5" width="50" height="78" rx="4" fill="none" stroke="#B79A5E" stroke-dasharray="2 3"/><path d="M30,16 L32.9,23.1 L40,26 L32.9,28.9 L30,36 L27.1,28.9 L20,26 L27.1,23.1 Z" fill="#8E7BD0"/><text x="30" y="70" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="21" fill="#3A2C66">三</text></svg></div>
-                <div class="fc-face fc-back"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x=".75" y=".75" width="58.5" height="86.5" rx="7" fill="url(#gCardBack)" stroke="#F2C879" stroke-width="1.5"/><rect x="5" y="5" width="50" height="78" rx="4" fill="none" stroke="#F2C879" stroke-opacity=".6" stroke-dasharray="2 3"/><circle cx="30" cy="44" r="13" fill="none" stroke="#F2C879" stroke-width="1.2"/><path d="M30,33 L32.6,41.4 L41,44 L32.6,46.6 L30,55 L27.4,46.6 L19,44 L27.4,41.4 Z" fill="#F2C879"/><circle cx="14" cy="16" r="1.6" fill="#F2C879"/><circle cx="46" cy="16" r="1.6" fill="#F2C879"/><circle cx="14" cy="72" r="1.6" fill="#F2C879"/><circle cx="46" cy="72" r="1.6" fill="#F2C879"/></svg></div>
-              </div></div></div>
-              <div class="fc fc2"><div class="fc-bob"><div class="fc-in">
-                <div class="fc-ring"></div>
-                <div class="fc-face fc-front"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x="1.25" y="1.25" width="57.5" height="85.5" rx="7" fill="url(#gCard)" stroke="#FFC45C" stroke-width="2.5"/><rect x="5.5" y="5.5" width="49" height="77" rx="4" fill="none" stroke="#B79A5E" stroke-dasharray="2 3"/><path d="M30,16 L32.9,23.1 L40,26 L32.9,28.9 L30,36 L27.1,28.9 L20,26 L27.1,23.1 Z" fill="#E0A63A"/><text x="30" y="70" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="21" fill="#3A2C66">二</text></svg></div>
-                <div class="fc-face fc-back"><svg viewBox="0 0 60 88" xmlns="http://www.w3.org/2000/svg"><rect x=".75" y=".75" width="58.5" height="86.5" rx="7" fill="url(#gCardBack)" stroke="#F2C879" stroke-width="1.5"/><rect x="5" y="5" width="50" height="78" rx="4" fill="none" stroke="#F2C879" stroke-opacity=".6" stroke-dasharray="2 3"/><circle cx="30" cy="44" r="13" fill="none" stroke="#F2C879" stroke-width="1.2"/><path d="M30,33 L32.6,41.4 L41,44 L32.6,46.6 L30,55 L27.4,46.6 L19,44 L27.4,41.4 Z" fill="#F2C879"/><circle cx="14" cy="16" r="1.6" fill="#F2C879"/><circle cx="46" cy="16" r="1.6" fill="#F2C879"/><circle cx="14" cy="72" r="1.6" fill="#F2C879"/><circle cx="46" cy="72" r="1.6" fill="#F2C879"/></svg></div>
-              </div></div></div>
-            </div></div>
-            <div class="ly ly-spark"><div class="ly-in">
-              <svg class="ly-svg s-spark" viewBox="0 0 840 900" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-              <path class="tw" style="animation-delay:0.0s" d="M280.0,328.7 L282.0,333.7 L287.0,335.7 L282.0,337.6 L280.0,342.7 L278.0,337.6 L273.0,335.7 L278.0,333.7 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:0.5s" d="M558.0,315.7 L559.7,320.0 L564.0,321.7 L559.7,323.3 L558.0,327.7 L556.3,323.3 L552.0,321.7 L556.3,320.0 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:0.9s" d="M376.0,286.7 L377.4,290.3 L381.0,291.7 L377.4,293.1 L376.0,296.7 L374.6,293.1 L371.0,291.7 L374.6,290.3 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:1.4s" d="M472.0,448.7 L473.4,452.3 L477.0,453.7 L473.4,455.1 L472.0,458.7 L470.6,455.1 L467.0,453.7 L470.6,452.3 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:1.8s" d="M302.0,437.7 L303.1,440.5 L306.0,441.7 L303.1,442.8 L302.0,445.7 L300.9,442.8 L298.0,441.7 L300.9,440.5 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:2.2s" d="M570.0,411.7 L571.1,414.5 L574.0,415.7 L571.1,416.8 L570.0,419.7 L568.9,416.8 L566.0,415.7 L568.9,414.5 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:2.7s" d="M424.0,275.7 L425.1,278.5 L428.0,279.7 L425.1,280.8 L424.0,283.7 L422.9,280.8 L420.0,279.7 L422.9,278.5 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:3.1s" d="M170.0,520.7 L171.4,524.3 L175.0,525.7 L171.4,527.1 L170.0,530.7 L168.6,527.1 L165.0,525.7 L168.6,524.3 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:3.6s" d="M682.0,560.7 L683.4,564.3 L687.0,565.7 L683.4,567.1 L682.0,570.7 L680.6,567.1 L677.0,565.7 L680.6,564.3 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:4.0s" d="M120.0,221.7 L121.1,224.5 L124.0,225.7 L121.1,226.8 L120.0,229.7 L118.9,226.8 L116.0,225.7 L118.9,224.5 Z" fill="#FFF3C4"/>
-              <path class="tw" style="animation-delay:4.5s" d="M720.0,161.7 L721.1,164.5 L724.0,165.7 L721.1,166.8 L720.0,169.7 L718.9,166.8 L716.0,165.7 L718.9,164.5 Z" fill="#FFF3C4"/>
-              </svg>
-            </div></div>
-          </div>
-        </div>
-      </div>
+    <div class="art">
+      <svg viewBox="0 0 520 470" role="img" aria-labelledby="artTitle artDesc" xmlns="http://www.w3.org/2000/svg">
+        <title id="artTitle">看得見未來的小房間</title>
+        <desc id="artDesc">一顆有笑臉的水晶球坐在小台子上，上方飄著三張寫著一、二、三的卡片，中間那張有一顆愛心。旁邊有一隻睡著的貓、一杯冒著熱氣的茶，天上有月亮、雲和星星。</desc>
+        <ellipse cx="262" cy="250" rx="228" ry="206" fill="#EADFFF"/>
+        <ellipse cx="150" cy="330" rx="120" ry="96" fill="#FFE3EC" opacity=".8"/>
+        <ellipse cx="392" cy="318" rx="104" ry="90" fill="#DDF6F0" opacity=".85"/>
+
+        <!-- 月亮與雲 -->
+        <g class="a-rock">
+          <mask id="mMoonC"><rect x="380" y="20" width="120" height="120" fill="#000"/><circle cx="436" cy="80" r="38" fill="#fff"/><circle cx="454" cy="66" r="32" fill="#000"/></mask>
+          <rect x="380" y="20" width="120" height="120" fill="#FFD777" mask="url(#mMoonC)"/>
+          <path d="M411,88 q4,4 8,0" fill="none" stroke="#45365E" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="409" cy="98" rx="5" ry="3" fill="#FF86A8" opacity=".7"/>
+        </g>
+        <g class="a-drift" fill="#FFFFFF">
+          <rect x="44" y="92" width="96" height="30" rx="15"/><circle cx="74" cy="90" r="20"/><circle cx="104" cy="84" r="26"/>
+        </g>
+        <g class="a-drift2" fill="#FFFFFF">
+          <rect x="398" y="176" width="74" height="24" rx="12"/><circle cx="422" cy="174" r="15"/><circle cx="446" cy="170" r="19"/>
+        </g>
+
+        <!-- 星星 -->
+        <use href="#star4" class="a-tw" x="150" y="44" width="26" height="26" fill="#FFD777"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-.9s" x="352" y="52" width="18" height="18" fill="#FF86A8"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-1.6s" x="64" y="190" width="18" height="18" fill="#B7A2F3"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-.4s" x="456" y="250" width="22" height="22" fill="#FFD777"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-2.1s" x="26" y="286" width="14" height="14" fill="#8FDCCB"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-1.2s" x="392" y="118" width="12" height="12" fill="#B7A2F3"/>
+
+        <!-- 三張卡片 -->
+        <g class="a-float1"><g transform="rotate(-12 178 150)">
+          <rect x="146" y="104" width="64" height="90" rx="14" fill="#FFFFFF" stroke="#45365E" stroke-width="3"/>
+          <use href="#star4" x="166" y="116" width="24" height="24" fill="#B7A2F3"/>
+          <text x="178" y="178" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="26" fill="#45365E">一</text>
+        </g></g>
+        <g class="a-float3"><g transform="rotate(12 344 150)">
+          <rect x="312" y="104" width="64" height="90" rx="14" fill="#FFFFFF" stroke="#45365E" stroke-width="3"/>
+          <use href="#star4" x="332" y="116" width="24" height="24" fill="#8FDCCB"/>
+          <text x="344" y="178" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="26" fill="#45365E">三</text>
+        </g></g>
+        <g class="a-float2">
+          <rect x="226" y="70" width="70" height="98" rx="15" fill="#FFF1CC" stroke="#45365E" stroke-width="3"/>
+          <path class="a-beat" d="M261,104 c-5,-9 -18,-4 -15,6 c2,7 10,11 15,16 c5,-5 13,-9 15,-16 c3,-10 -10,-15 -15,-6 Z" fill="#FF86A8" stroke="#45365E" stroke-width="2.4" stroke-linejoin="round"/>
+          <text x="261" y="156" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="28" fill="#45365E">二</text>
+        </g>
+
+        <!-- 地上的影子與台子 -->
+        <ellipse cx="262" cy="430" rx="190" ry="20" fill="#D9C8F2" opacity=".7"/>
+        <path d="M196,382 q66,22 132,0 l14,38 q-80,22 -160,0 Z" fill="#FFD777" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+
+        <!-- 水晶球 -->
+        <g class="a-bob">
+          <circle class="a-glow" cx="262" cy="300" r="128" fill="url(#cGlow)"/>
+          <circle cx="262" cy="300" r="90" fill="url(#cBall)" stroke="#45365E" stroke-width="3"/>
+          <ellipse cx="226" cy="256" rx="22" ry="11" fill="#FFFFFF" opacity=".85" transform="rotate(-32 226 256)"/>
+          <g class="ball-face">
+            <ellipse class="a-blink" cx="236" cy="304" rx="6.5" ry="9" fill="#45365E"/>
+            <ellipse class="a-blink" cx="288" cy="304" rx="6.5" ry="9" fill="#45365E"/>
+            <circle cx="238" cy="300" r="2.2" fill="#FFFFFF"/><circle cx="290" cy="300" r="2.2" fill="#FFFFFF"/>
+            <path d="M250,322 q12,11 24,0" fill="none" stroke="#45365E" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="218" cy="322" rx="11" ry="7" fill="#FF86A8" opacity=".65"/>
+            <ellipse cx="306" cy="322" rx="11" ry="7" fill="#FF86A8" opacity=".65"/>
+          </g>
+          <use href="#star4" class="a-tw" style="animation-delay:-.6s" x="300" y="248" width="18" height="18" fill="#FFFFFF"/>
+          <use href="#star4" class="a-tw" style="animation-delay:-1.8s" x="214" y="344" width="12" height="12" fill="#FFFFFF"/>
+        </g>
+
+        <!-- 貓 -->
+        <g>
+          <path class="a-wag" d="M70,410 q-34,2 -30,-28" fill="none" stroke="#F5B06B" stroke-width="11" stroke-linecap="round"/>
+          <g class="a-breathe">
+            <ellipse cx="108" cy="402" rx="46" ry="30" fill="#FFC98B" stroke="#45365E" stroke-width="3"/>
+            <path d="M92,376 q4,8 0,15 M106,373 q4,9 0,16" fill="none" stroke="#F5B06B" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path d="M118,360 l5,-20 l14,13 Z M150,352 l12,-14 l6,20 Z" fill="#FFC98B" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="142" cy="376" r="25" fill="#FFD9AE" stroke="#45365E" stroke-width="3"/>
+          <path d="M129,376 q4,4 8,0 M147,376 q4,4 8,0" fill="none" stroke="#45365E" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M139.500,384 l2.500,3 l2.500,-3 Z" fill="#FF86A8" stroke="#45365E" stroke-width="1.6" stroke-linejoin="round"/>
+          <ellipse cx="126" cy="386" rx="5" ry="3" fill="#FF86A8" opacity=".6"/><ellipse cx="158" cy="386" rx="5" ry="3" fill="#FF86A8" opacity=".6"/>
+        </g>
+
+        <!-- 一杯茶 -->
+        <g>
+          <path class="a-steam" d="M398,372 q-7,-9 0,-18 q7,-9 0,-18" fill="none" stroke="#B7A2F3" stroke-width="3.4" stroke-linecap="round"/>
+          <path class="a-steam" style="animation-delay:-1.4s" d="M416,372 q-7,-9 0,-18 q7,-9 0,-18" fill="none" stroke="#B7A2F3" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M438,394 q22,0 18,16 q-3,12 -20,10" fill="none" stroke="#45365E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M374,384 h66 v20 q0,24 -33,24 q-33,0 -33,-24 Z" fill="#FF86A8" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M388,400 q5,5 10,0 M416,400 q5,5 10,0" fill="none" stroke="#45365E" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </svg>
     </div>
 
-    <div class="intro-body">
+    <div class="hero-body">
       <p class="lede">找個舒服的位子坐下，用自己的話寫下走過的職涯。AI 會依你寫的內容，生成三個未來版本的你。讀完之後，由你選出最想要的那一個。</p>
       <div class="go">
         <a class="cta pending" id="cta-top" role="link" aria-disabled="true">走進小房間<small>研究平台網址待補，補上後才能點</small></a>
         <p class="go-note">進門後的第一頁是研究說明與同意書，看清楚之後再決定要不要參加。</p>
       </div>
       <p class="window"><b>兩天內完成</b><span>從你開始作答起算</span></p>
-      <p class="hint">往下捲，看小房間裡會發生什麼事</p>
-    </div>
-
-    <div class="steps-col">
-      <h2 id="threeTitle">在小房間裡，會發生三件事</h2>
-      <ol style="list-style:none;margin:0;padding:0" aria-labelledby="threeTitle">
-        <li class="chapter persp">
-          <div class="chapter-card glass tilt">
-            <svg class="ico pop" viewBox="0 16 220 154" role="img" aria-label="攤開的筆記本與筆" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="110.0" cy="126.8" rx="84" ry="26" fill="#05030F" opacity=".45"/>
-            <polygon points="33.8,106.0 110.0,150.0 110.0,158.8 33.8,114.8" fill="#31275A" />
-            <polygon points="186.2,106.0 110.0,150.0 110.0,158.8 186.2,114.8" fill="#261D49" />
-            <polygon points="110.0,62.0 186.2,106.0 110.0,150.0 33.8,106.0" fill="#4B3F80" />
-            <polygon points="56.7,100.3 113.8,133.3 113.8,136.8 56.7,103.8" fill="#D8C9A6" />
-            <polygon points="163.3,104.7 113.8,133.3 113.8,136.8 163.3,108.2" fill="#BFAF8A" />
-            <polygon points="106.2,71.7 163.3,104.7 113.8,133.3 56.7,100.3" fill="#FFF8E8" />
-            <line x1="134.8" y1="88.0" x2="85.2" y2="116.6" stroke="#CDB98F" stroke-width="1.2" />
-            <line x1="84.3" y1="90.7" x2="66.2" y2="101.2" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-            <line x1="89.4" y1="93.7" x2="71.3" y2="104.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-            <line x1="94.6" y1="96.7" x2="76.5" y2="107.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-            <line x1="99.7" y1="99.6" x2="81.6" y2="110.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-            <line x1="111.9" y1="106.7" x2="93.8" y2="117.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-            <line x1="117.0" y1="109.6" x2="98.9" y2="120.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-            <line x1="114.6" y1="117.0" x2="104.1" y2="123.1" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-            <line x1="119.7" y1="120.0" x2="109.2" y2="126.0" stroke="#8E7BD0" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-            <line x1="115.7" y1="96.1" x2="157.6" y2="81.8" stroke="#FFC45C" stroke-width="6" stroke-linecap="round"/>
-            <polygon points="112.7,94.1 118.7,98.6 109.4,101.9" fill="#3A2C66"/>
-            <path class="tw" style="animation-delay:0.3s" d="M40.0,34.0 L41.7,38.3 L46.0,40.0 L41.7,41.7 L40.0,46.0 L38.3,41.7 L34.0,40.0 L38.3,38.3 Z" fill="#FFF3C4"/>
-            </svg>
-            <h3 class="pop-s"><span class="num">1</span>你填寫</h3>
-            <p class="pop-s">你填寫自己的職涯經驗。</p>
-          </div>
-        </li>
-        <li class="chapter persp">
-          <div class="chapter-card glass tilt">
-            <svg class="ico pop" viewBox="0 16 220 154" role="img" aria-label="發光的水晶球" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="110.0" cy="126.8" rx="84" ry="26" fill="#05030F" opacity=".45"/>
-            <polygon points="33.8,106.0 110.0,150.0 110.0,158.8 33.8,114.8" fill="#31275A" />
-            <polygon points="186.2,106.0 110.0,150.0 110.0,158.8 186.2,114.8" fill="#261D49" />
-            <polygon points="110.0,62.0 186.2,106.0 110.0,150.0 33.8,106.0" fill="#4B3F80" />
-            <path d="M91.1,99.0 L91.1,106.0 A18.9,10.9 0 0 0 128.9,106.0 L128.9,99.0 Z" fill="url(#gGold)"/>
-            <ellipse cx="110.0" cy="99.0" rx="18.9" ry="10.9" fill="#F7D995" />
-            <circle class="glow" cx="110.0" cy="68.0" r="63.0" fill="url(#gGlow)"/>
-            <circle cx="110.0" cy="68.0" r="36.0" fill="url(#gBall)"/>
-            <ellipse cx="97.0" cy="52.8" rx="9.4" ry="5.4" fill="#FFFFFF" opacity=".75" transform="rotate(-32 97.0 52.8)"/>
-            <path d="M87.7,83.1 Q110.0,103.2 135.2,78.8" fill="none" stroke="#DFFFF8" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
-            <path class="tw" style="animation-delay:0.2s" d="M114.3,64.4 L116.3,69.5 L121.5,71.6 L116.3,73.6 L114.3,78.8 L112.3,73.6 L107.1,71.6 L112.3,69.5 Z" fill="#FFFFFF"/>
-            <path class="tw" style="animation-delay:1.1s" d="M99.9,74.4 L101.1,77.6 L104.2,78.8 L101.1,80.0 L99.9,83.1 L98.7,80.0 L95.6,78.8 L98.7,77.6 Z" fill="#FFFFFF"/>
-            <path class="tw" style="animation-delay:1.9s" d="M125.1,57.2 L126.1,59.8 L128.7,60.8 L126.1,61.8 L125.1,64.4 L124.1,61.8 L121.5,60.8 L124.1,59.8 Z" fill="#FFFFFF"/>
-            <path class="tw" style="animation-delay:0.6s" d="M40.0,46.0 L41.7,50.3 L46.0,52.0 L41.7,53.7 L40.0,58.0 L38.3,53.7 L34.0,52.0 L38.3,50.3 Z" fill="#FFF3C4"/>
-            <path class="tw" style="animation-delay:1.4s" d="M182.0,31.0 L183.4,34.6 L187.0,36.0 L183.4,37.4 L182.0,41.0 L180.6,37.4 L177.0,36.0 L180.6,34.6 Z" fill="#FFF3C4"/>
-            </svg>
-            <h3 class="pop-s"><span class="num">2</span>AI 生成</h3>
-            <p class="pop-s">AI 依你寫的內容，生成三個版本。</p>
-          </div>
-        </li>
-        <li class="chapter persp">
-          <div class="chapter-card glass tilt">
-            <svg class="ico pop" viewBox="0 16 220 154" role="img" aria-label="三張卡片，中間那張被選中" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="110.0" cy="126.8" rx="84" ry="26" fill="#05030F" opacity=".45"/>
-            <polygon points="33.8,106.0 110.0,150.0 110.0,158.8 33.8,114.8" fill="#31275A" />
-            <polygon points="186.2,106.0 110.0,150.0 110.0,158.8 186.2,114.8" fill="#261D49" />
-            <polygon points="110.0,62.0 186.2,106.0 110.0,150.0 33.8,106.0" fill="#4B3F80" />
-            <g class=""><g transform="rotate(-9 60.0 80.0)">
-            <rect x="44.0" y="57.0" width="38.0" height="56.0" rx="7" fill="#0E0A22" opacity=".35"/>
-            <rect x="41.0" y="52.0" width="38.0" height="56.0" rx="7" fill="url(#gCard)" stroke="#CDB98F" stroke-width="1.5"/>
-            <rect x="46.0" y="57.0" width="28.0" height="46.0" rx="4" fill="none" stroke="#B79A5E" stroke-width="1" stroke-dasharray="2 3"/>
-            <path class="" style="animation-delay:0.0s" d="M60.0,62.3 L61.8,67.0 L66.5,68.8 L61.8,70.6 L60.0,75.3 L58.2,70.6 L53.5,68.8 L58.2,67.0 Z" fill="#8E7BD0"/>
-            <text x="60.0" y="96.8" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="12.9" fill="#3A2C66">一</text>
-            </g></g>
-            <g class=""><g transform="rotate(9 160.0 80.0)">
-            <rect x="144.0" y="57.0" width="38.0" height="56.0" rx="7" fill="#0E0A22" opacity=".35"/>
-            <rect x="141.0" y="52.0" width="38.0" height="56.0" rx="7" fill="url(#gCard)" stroke="#CDB98F" stroke-width="1.5"/>
-            <rect x="146.0" y="57.0" width="28.0" height="46.0" rx="4" fill="none" stroke="#B79A5E" stroke-width="1" stroke-dasharray="2 3"/>
-            <path class="" style="animation-delay:0.0s" d="M160.0,62.3 L161.8,67.0 L166.5,68.8 L161.8,70.6 L160.0,75.3 L158.2,70.6 L153.5,68.8 L158.2,67.0 Z" fill="#8E7BD0"/>
-            <text x="160.0" y="96.8" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="12.9" fill="#3A2C66">三</text>
-            </g></g>
-            <g class=""><g transform="rotate(0 110.0 62.0)">
-            <rect x="82.0" y="24.0" width="56.0" height="76.0" rx="11" fill="#FFC45C" opacity=".28"/>
-            <rect x="92.0" y="36.0" width="42.0" height="62.0" rx="7" fill="#0E0A22" opacity=".35"/>
-            <rect x="89.0" y="31.0" width="42.0" height="62.0" rx="7" fill="url(#gCard)" stroke="#FFC45C" stroke-width="3"/>
-            <rect x="94.0" y="36.0" width="32.0" height="52.0" rx="4" fill="none" stroke="#B79A5E" stroke-width="1" stroke-dasharray="2 3"/>
-            <path class="" style="animation-delay:0.0s" d="M110.0,42.5 L112.0,47.6 L117.1,49.6 L112.0,51.6 L110.0,56.7 L108.0,51.6 L102.9,49.6 L108.0,47.6 Z" fill="#E0A63A"/>
-            <text x="110.0" y="80.6" text-anchor="middle" font-family="'LXGW WenKai TC','Kaiti TC','DFKai-SB',serif" font-weight="700" font-size="14.3" fill="#3A2C66">二</text>
-            </g></g>
-            <path class="tw" style="animation-delay:0.9s" d="M196.0,25.0 L197.4,28.6 L201.0,30.0 L197.4,31.4 L196.0,35.0 L194.6,31.4 L191.0,30.0 L194.6,28.6 Z" fill="#FFF3C4"/>
-            </svg>
-            <h3 class="pop-s"><span class="num">3</span>你選擇</h3>
-            <p class="pop-s">你可以看到未來，並做出選擇。</p>
-          </div>
-        </li>
-      </ol>
     </div>
   </div>
+  <svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0,24 q50,-26 100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0 t100,0" fill="none" stroke="#E9DCF7" stroke-width="5" stroke-linecap="round"/></svg>
 </header>
+
+<section class="three" aria-labelledby="threeTitle">
+  <div class="wrap">
+    <h2 id="threeTitle">在小房間裡，會發生三件事</h2>
+    <ol class="tiles">
+      <li class="tile pop-in">
+        <svg class="ico" viewBox="0 0 160 120" role="img" aria-label="筆記本和一支正在寫字的鉛筆" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="106" rx="58" ry="8" fill="#EADFFF"/>
+          <rect x="34" y="22" width="84" height="76" rx="12" fill="#FFFFFF" stroke="#45365E" stroke-width="3"/>
+          <path d="M50,44 h46 M50,58 h52 M50,72 h30" fill="none" stroke="#B7A2F3" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="34" cy="40" r="4" fill="#45365E"/><circle cx="34" cy="60" r="4" fill="#45365E"/><circle cx="34" cy="80" r="4" fill="#45365E"/>
+          <g class="a-write">
+            <path d="M88,84 l34,-40 l12,10 l-34,40 l-15,5 Z" fill="#FFD777" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M122,44 l6,-7 q7,-4 12,3 l-6,7 Z" fill="#FF86A8" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <use href="#star4" class="a-tw" x="12" y="14" width="16" height="16" fill="#FFD777"/>
+        </svg>
+        <h3><span class="num">1</span>你填寫</h3>
+        <p>你填寫自己的職涯經驗。</p>
+      </li>
+      <li class="tile pop-in">
+        <svg class="ico" viewBox="0 0 160 120" role="img" aria-label="笑著的水晶球，身邊有星星繞著轉" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="108" rx="52" ry="7" fill="#DDF6F0"/>
+          <path d="M56,92 q24,9 48,0 l6,14 q-30,9 -60,0 Z" fill="#FFD777" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="80" cy="58" r="38" fill="url(#cBall)" stroke="#45365E" stroke-width="3"/>
+          <ellipse cx="65" cy="40" rx="10" ry="5" fill="#FFFFFF" opacity=".85" transform="rotate(-32 65 40)"/>
+          <ellipse class="a-blink" cx="69" cy="60" rx="3.4" ry="4.6" fill="#45365E"/><ellipse class="a-blink" cx="91" cy="60" rx="3.4" ry="4.6" fill="#45365E"/>
+          <path d="M74,69 q6,5 12,0" fill="none" stroke="#45365E" stroke-width="2.6" stroke-linecap="round"/>
+          <ellipse cx="61" cy="69" rx="5" ry="3" fill="#FF86A8" opacity=".65"/><ellipse cx="99" cy="69" rx="5" ry="3" fill="#FF86A8" opacity=".65"/>
+          <g class="a-spin">
+            <circle cx="80" cy="58" r="58" fill="none"/>
+            <use href="#star4" x="14" y="50" width="16" height="16" fill="#FF86A8"/>
+            <use href="#star4" x="131" y="52" width="13" height="13" fill="#B7A2F3"/>
+            <use href="#star4" x="74" y="-8" width="12" height="12" fill="#FFD777"/>
+          </g>
+        </svg>
+        <h3><span class="num">2</span>AI 生成</h3>
+        <p>AI 依你寫的內容，生成三個版本。</p>
+      </li>
+      <li class="tile pop-in">
+        <svg class="ico" viewBox="0 0 160 120" role="img" aria-label="三張卡片，中間那張跳起來，上面有一顆愛心" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="108" rx="60" ry="7" fill="#FFE3EC"/>
+          <g transform="rotate(-10 42 70)"><rect x="22" y="40" width="40" height="58" rx="9" fill="#FFFFFF" stroke="#45365E" stroke-width="3"/><text x="42" y="78" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="20" fill="#45365E">一</text></g>
+          <g transform="rotate(10 118 70)"><rect x="98" y="40" width="40" height="58" rx="9" fill="#FFFFFF" stroke="#45365E" stroke-width="3"/><text x="118" y="78" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="20" fill="#45365E">三</text></g>
+          <g class="a-hop">
+            <rect x="58" y="30" width="44" height="64" rx="10" fill="#FFF1CC" stroke="#45365E" stroke-width="3"/>
+            <text x="80" y="74" text-anchor="middle" font-family="Huninn,'Chiron GoRound TC',sans-serif" font-size="22" fill="#45365E">二</text>
+            <path class="a-beat" d="M80,12 c-4,-7 -14,-3 -12,5 c2,6 8,9 12,13 c4,-4 10,-7 12,-13 c2,-8 -8,-12 -12,-5 Z" fill="#FF86A8" stroke="#45365E" stroke-width="2.4" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <h3><span class="num">3</span>你選擇</h3>
+        <p>你可以看到未來，並做出選擇。</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
 <div class="facts">
   <div class="wrap">
-    <dl class="persp">
-      <div class="glass tilt rv"><dt class="pop-s">時間</dt><dd class="pop-s">約 2 至 2.5 小時<span>可以暫存，分次完成</span></dd></div>
-      <div class="glass tilt rv"><dt class="pop-s">方式</dt><dd class="pop-s">全程線上<span>不需要出席</span></dd></div>
-      <div class="glass tilt rv"><dt class="pop-s">期限</dt><dd class="pop-s">開始後兩天內<span>從你開始作答起算</span></dd></div>
-      <div class="glass tilt rv"><dt class="pop-s">費用</dt><dd class="pop-s">目前免費<span>系統日後將改為收費</span></dd></div>
+    <dl>
+      <div class="pop-in"><dt>時間</dt><dd>約 2 至 2.5 小時<span>可以暫存，分次完成</span></dd></div>
+      <div class="pop-in"><dt>方式</dt><dd>全程線上<span>不需要出席</span></dd></div>
+      <div class="pop-in"><dt>期限</dt><dd>開始後兩天內<span>從你開始作答起算</span></dd></div>
+      <div class="pop-in"><dt>費用</dt><dd>目前免費<span>系統日後將改為收費</span></dd></div>
     </dl>
   </div>
 </div>
 
 <main>
   <section>
-    <div class="wrap cols persp">
-      <h2 class="drift">為什麼值得花這兩個小時</h2>
-      <div class="sheet glass rv">
+    <div class="wrap cols">
+      <h2>為什麼值得花這兩個小時</h2>
+      <div class="sheet pop-in">
         <p>考慮換工作的時候，多數人腦中只有一個模糊的方向，很少有機會把幾種可能攤開來看。</p>
         <p>這個小房間有點像 AI 算命。這裡不抽籤，也不排命盤，桌上的三個未來版本，全都出自你自己寫下的經驗。你會先整理走過的路，再讀到三個寫成文字、可以並排比較的未來。</p>
         <p>這套系統日後將改為收費，付費後才提供未來版本的內容。在開始收費之前，你可以免費使用。</p>
@@ -981,16 +573,16 @@ footer strong { color: var(--ink); font-weight: 700; }
 
   <section>
     <div class="wrap cols">
-      <h2 class="drift">你會做的事</h2>
+      <h2>你會做的事</h2>
       <div>
-        <ol class="steps persp">
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>讀研究說明與同意書</b><span>在平台第一頁。同意之後才會開始。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>填前測問卷</b><span>基本資料與幾份量表，都用選項作答。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>用自己的話寫下職涯經驗</b><span>16 題書寫，這一段最花時間。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>確認 AI 整理的職涯核心</b><span>AI 依你寫的內容整理，你可以確認或修改。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>讀三個未來版本，選出最想要的一個</b><span>說說你為什麼選它。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>完成一段評估</b><span>系統隨機分組，題目依組別不同。</span></div></li>
-          <li class="glass rv"><i aria-hidden="true"></i><div><b>三到五天後，回來看整合後的願景</b><span>再回答幾題。</span></div></li>
+        <ol class="steps">
+          <li class="pop-in"><div><b>讀研究說明與同意書</b><span>在平台第一頁。同意之後才會開始。</span></div></li>
+          <li class="pop-in"><div><b>填前測問卷</b><span>基本資料與幾份量表，都用選項作答。</span></div></li>
+          <li class="pop-in"><div><b>用自己的話寫下職涯經驗</b><span>16 題書寫，這一段最花時間。</span></div></li>
+          <li class="pop-in"><div><b>確認 AI 整理的職涯核心</b><span>AI 依你寫的內容整理，你可以確認或修改。</span></div></li>
+          <li class="pop-in"><div><b>讀三個未來版本，選出最想要的一個</b><span>說說你為什麼選它。</span></div></li>
+          <li class="pop-in"><div><b>完成一段評估</b><span>系統隨機分組，題目依組別不同。</span></div></li>
+          <li class="pop-in"><div><b>三到五天後，回來看整合後的願景</b><span>再回答幾題。</span></div></li>
         </ol>
         <p class="callout">從你開始作答起算，請在兩天內做完第 1 到第 6 步，中間可以暫存、分次完成。第 7 步在三到五天後，不算在這兩天內。</p>
       </div>
@@ -998,9 +590,9 @@ footer strong { color: var(--ink); font-weight: 700; }
   </section>
 
   <section>
-    <div class="wrap cols persp">
-      <h2 class="drift">你會帶走什麼</h2>
-      <div class="sheet glass rv">
+    <div class="wrap cols">
+      <h2>你會帶走什麼</h2>
+      <div class="sheet pop-in">
         <ul class="plain">
           <li>一段有結構的職涯反思。</li>
           <li>可以下載保留的、你自己寫下的文字，以及整合後的職涯願景。</li>
@@ -1012,9 +604,9 @@ footer strong { color: var(--ink); font-weight: 700; }
   </section>
 
   <section>
-    <div class="wrap cols persp">
-      <h2 class="drift">誰可以參加</h2>
-      <div class="sheet glass rv">
+    <div class="wrap cols">
+      <h2>誰可以參加</h2>
+      <div class="sheet pop-in">
         <ul class="plain">
           <li>年滿 20 歲。</li>
           <li>能以中文閱讀與書寫。</li>
@@ -1025,9 +617,9 @@ footer strong { color: var(--ink); font-weight: 700; }
   </section>
 
   <section>
-    <div class="wrap cols persp">
-      <h2 class="drift">你的資料與你的權利</h2>
-      <div class="sheet glass rv">
+    <div class="wrap cols">
+      <h2>你的資料與你的權利</h2>
+      <div class="sheet pop-in">
         <ul class="plain">
           <li>參加完全自願。每一題都可以跳過，可以隨時退出，不必說明理由；退出後可以要求刪除已提供的資料。</li>
           <li>資料以研究代碼記錄、去識別後分析。研究結果只用於學術發表，只呈現去識別的整體結果。</li>
@@ -1041,29 +633,26 @@ footer strong { color: var(--ink); font-weight: 700; }
 </main>
 
 <section class="end">
-  <div class="wrap persp">
-    <div class="end-card glass tilt rv">
-      <div class="end-text pop-s">
-        <h2>謝謝你支持國立陽明交通大學的研究。</h2>
+  <div class="wrap">
+    <div class="end-card pop-in">
+      <div class="end-text">
+        <h2>謝謝你支持<span class="nb">國立陽明交通大學</span>的研究。</h2>
         <p>這是一次互惠：你帶走三個未來版本的自己，你寫下的經驗則幫助我們更了解人怎麼選擇自己的未來。</p>
         <a class="cta pending" id="cta-end" role="link" aria-disabled="true">走進小房間<small>研究平台網址待補，補上後才能點</small></a>
       </div>
-      <svg class="ico pop" viewBox="0 16 220 154" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="110.0" cy="126.8" rx="84" ry="26" fill="#05030F" opacity=".45"/>
-      <polygon points="33.8,106.0 110.0,150.0 110.0,158.8 33.8,114.8" fill="#31275A" />
-      <polygon points="186.2,106.0 110.0,150.0 110.0,158.8 186.2,114.8" fill="#261D49" />
-      <polygon points="110.0,62.0 186.2,106.0 110.0,150.0 33.8,106.0" fill="#4B3F80" />
-      <path d="M91.1,99.0 L91.1,106.0 A18.9,10.9 0 0 0 128.9,106.0 L128.9,99.0 Z" fill="url(#gGold)"/>
-      <ellipse cx="110.0" cy="99.0" rx="18.9" ry="10.9" fill="#F7D995" />
-      <circle class="glow" cx="110.0" cy="68.0" r="63.0" fill="url(#gGlow)"/>
-      <circle cx="110.0" cy="68.0" r="36.0" fill="url(#gBall)"/>
-      <ellipse cx="97.0" cy="52.8" rx="9.4" ry="5.4" fill="#FFFFFF" opacity=".75" transform="rotate(-32 97.0 52.8)"/>
-      <path d="M87.7,83.1 Q110.0,103.2 135.2,78.8" fill="none" stroke="#DFFFF8" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
-      <path class="tw" style="animation-delay:0.2s" d="M114.3,64.4 L116.3,69.5 L121.5,71.6 L116.3,73.6 L114.3,78.8 L112.3,73.6 L107.1,71.6 L112.3,69.5 Z" fill="#FFFFFF"/>
-      <path class="tw" style="animation-delay:1.1s" d="M99.9,74.4 L101.1,77.6 L104.2,78.8 L101.1,80.0 L99.9,83.1 L98.7,80.0 L95.6,78.8 L98.7,77.6 Z" fill="#FFFFFF"/>
-      <path class="tw" style="animation-delay:1.9s" d="M125.1,57.2 L126.1,59.8 L128.7,60.8 L126.1,61.8 L125.1,64.4 L124.1,61.8 L121.5,60.8 L124.1,59.8 Z" fill="#FFFFFF"/>
-      <path class="tw" style="animation-delay:0.6s" d="M40.0,46.0 L41.7,50.3 L46.0,52.0 L41.7,53.7 L40.0,58.0 L38.3,53.7 L34.0,52.0 L38.3,50.3 Z" fill="#FFF3C4"/>
-      <path class="tw" style="animation-delay:1.4s" d="M182.0,31.0 L183.4,34.6 L187.0,36.0 L183.4,37.4 L182.0,41.0 L180.6,37.4 L177.0,36.0 L180.6,34.6 Z" fill="#FFF3C4"/>
+      <svg viewBox="0 0 200 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="176" rx="70" ry="9" fill="#D9C8F2"/>
+        <path d="M66,150 q34,12 68,0 l8,22 q-42,12 -84,0 Z" fill="#FFD777" stroke="#45365E" stroke-width="3" stroke-linejoin="round"/>
+        <g class="a-bob">
+          <circle cx="100" cy="100" r="56" fill="url(#cBall)" stroke="#45365E" stroke-width="3"/>
+          <ellipse cx="78" cy="72" rx="14" ry="7" fill="#FFFFFF" opacity=".85" transform="rotate(-32 78 72)"/>
+          <path d="M78,102 q6,-7 12,0 M110,102 q6,-7 12,0" fill="none" stroke="#45365E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90,114 q10,10 20,0" fill="none" stroke="#45365E" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="72" cy="114" rx="8" ry="5" fill="#FF86A8" opacity=".65"/><ellipse cx="128" cy="114" rx="8" ry="5" fill="#FF86A8" opacity=".65"/>
+        </g>
+        <path class="a-beat" d="M160,40 c-4,-7 -14,-3 -12,5 c2,6 8,9 12,13 c4,-4 10,-7 12,-13 c2,-8 -8,-12 -12,-5 Z" fill="#FF86A8" stroke="#45365E" stroke-width="2.4" stroke-linejoin="round"/>
+        <use href="#star4" class="a-tw" x="22" y="30" width="20" height="20" fill="#FFD777"/>
+        <use href="#star4" class="a-tw" style="animation-delay:-1.3s" x="168" y="96" width="14" height="14" fill="#B7A2F3"/>
       </svg>
     </div>
   </div>
@@ -1078,151 +667,16 @@ footer strong { color: var(--ink); font-weight: 700; }
   </div>
 </footer>
 
-</div>
-
-<div class="fore" aria-hidden="true">
-  <div class="fore-in">
-    <i class="orb-a big" style="left:-7vw;top:52vh;width:30vmax;height:30vmax"></i>
-    <i class="orb-b big" style="right:-9vw;top:118vh;width:34vmax;height:34vmax"></i>
-    <i class="orb-c big" style="left:-8vw;top:196vh;width:28vmax;height:28vmax"></i>
-    <i class="orb-a big" style="right:-6vw;top:262vh;width:26vmax;height:26vmax"></i>
-    <i class="mote" style="left:4vw;top:30vh;width:4px;height:4px"></i>
-    <i class="mote" style="right:5vw;top:74vh;width:5px;height:5px"></i>
-    <i class="mote" style="left:2.5vw;top:128vh;width:4px;height:4px"></i>
-    <i class="mote" style="right:3vw;top:170vh;width:6px;height:6px"></i>
-    <i class="mote" style="left:5vw;top:226vh;width:5px;height:5px"></i>
-    <i class="mote" style="right:6vw;top:290vh;width:4px;height:4px"></i>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-/* 沒有載到動畫庫、或使用者設定減少動態時，頁面停在完整的靜態畫面（卡片正面朝外）。 */
+/* 卡片捲進畫面時輕輕彈一下。內容本來就看得到，這段沒跑也不影響閱讀。 */
 (function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  /* 玻璃卡片跟著滑鼠傾斜 */
-  if (!reduce && canHover) {
-    Array.prototype.forEach.call(document.querySelectorAll('.tilt'), function (el) {
-      el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - .5;
-        var py = (e.clientY - r.top) / r.height - .5;
-        var ang = Math.min(8, Math.sqrt(px * px + py * py) * 14);
-        el.style.rotate = (-py).toFixed(3) + ' ' + px.toFixed(3) + ' 0 ' + ang.toFixed(2) + 'deg';
-        el.style.setProperty('--gx', ((px + .5) * 100).toFixed(1) + '%');
-        el.style.setProperty('--gy', ((py + .5) * 100).toFixed(1) + '%');
-      });
-      el.addEventListener('pointerleave', function () { el.style.rotate = '0 0 1 0deg'; });
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
     });
-  }
-
-  if (reduce || !window.gsap || !window.ScrollTrigger) return;
-  /* 頁面本身捲不動（例如被放進一個跟內容一樣高的框裡）時，不啟用捲動敘事，停在完整的靜態畫面 */
-  if (document.documentElement.scrollHeight <= window.innerHeight + 4) return;
-  gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('js-on');
-
-  var cam = document.querySelector('.cam');
-  var world = document.querySelector('.world');
-  var mm = gsap.matchMedia();
-
-  /* 捲動敘事：鏡頭推進，寫下的紙飛進水晶球，球亮起來，三張卡片依序翻開 */
-  function story(start, end, zoom) {
-    gsap.set('.fc-in', { rotationY: 180 });
-    gsap.set('.fc-ring', { opacity: 0 });
-    gsap.set('#ballGlow', { opacity: .4, transformOrigin: '50% 50%' });
-    gsap.set('#floorGlow', { opacity: .35 });
-    gsap.set('#flare', { transformOrigin: '50% 50%' });
-
-    var tl = gsap.timeline({
-      defaults: { ease: 'power1.inOut' },
-      scrollTrigger: { trigger: '.steps-col', start: start, end: end, scrub: .7 }
-    });
-    /* 一：你填寫 */
-    tl.to(cam, { scale: 1 + zoom * .6, duration: 1 }, 0)
-      .fromTo('#paper', { opacity: 0, yPercent: 40, scale: .6 }, { opacity: 1, yPercent: 0, scale: 1, duration: .4 }, .15)
-      .fromTo('.pl', { scaleX: 0 }, { scaleX: 1, duration: .1, stagger: .08, ease: 'none' }, .5)
-    /* 二：AI 生成 */
-      .to(cam, { scale: 1 + zoom, duration: 1 }, 1)
-      .to('#paper', { xPercent: 214, yPercent: 80, scale: .1, rotation: 220, duration: .45, ease: 'power2.in' }, 1.08)
-      .to('#paper', { opacity: 0, duration: .1 }, 1.45)
-      .to('#ballGlow', { opacity: 1, scale: 1.3, duration: .35 }, 1.5)
-      .to('#floorGlow', { opacity: 1, duration: .35 }, 1.5)
-      .fromTo('#flare', { opacity: 0, scale: .3 }, { opacity: 1, scale: 1.25, duration: .28, ease: 'power2.out' }, 1.5)
-      .to('#flare', { opacity: .28, scale: 1, duration: .3 }, 1.8)
-      .to('.fc-in', { scale: 1.1, duration: .14, stagger: .06, yoyo: true, repeat: 1 }, 1.62)
-    /* 三：你選擇 */
-      .to(cam, { scale: 1 + zoom * .5, yPercent: 5, duration: 1 }, 2)
-      .to('.fc1 .fc-in', { rotationY: 0, duration: .32, ease: 'back.out(1.6)' }, 2.08)
-      .to('.fc2 .fc-in', { rotationY: 0, duration: .32, ease: 'back.out(1.6)' }, 2.3)
-      .to('.fc3 .fc-in', { rotationY: 0, duration: .32, ease: 'back.out(1.6)' }, 2.52)
-      .to('.fc2 .fc-in', { yPercent: -16, scale: 1.14, duration: .25 }, 2.74)
-      .to('.fc-ring', { opacity: 1, duration: .22 }, 2.78);
-    /* 圖層越靠近觀看者，捲動時動得越多 */
-    tl.to('.ly-furn .ly-in', { yPercent: -.6, duration: 3, ease: 'none' }, 0)
-      .to('.ly-mid .ly-in', { yPercent: -1.2, duration: 3, ease: 'none' }, 0)
-      .to('.ly-front .ly-in', { yPercent: -2.2, duration: 3, ease: 'none' }, 0)
-      .to('.ly-cards .ly-in', { yPercent: -3.6, duration: 3, ease: 'none' }, 0)
-      .to('.ly-spark .ly-in', { yPercent: -7, duration: 3, ease: 'none' }, 0);
-  }
-
-  function chapters(start, end) {
-    gsap.utils.toArray('.chapter').forEach(function (ch) {
-      ScrollTrigger.create({ trigger: ch, start: start, end: end, toggleClass: 'is-on' });
-    });
-  }
-
-  mm.add('(min-width: 861px)', function () {
-    story('top 84%', 'bottom 80%', .5);
-    chapters('top 66%', 'bottom 40%');
-  });
-  mm.add('(max-width: 860px)', function () {
-    story('top 100%', 'bottom 97%', .42);
-    chapters('top 92%', 'bottom 62%');
-  });
-
-  /* 整頁三層視差：星空最慢，光點最快 */
-  var whole = { trigger: document.documentElement, start: 0, end: 'max', scrub: true };
-  gsap.to('.sky-neb', { y: function () { return -window.innerHeight * .35; }, ease: 'none', scrollTrigger: whole });
-  gsap.to('.sky-far', { y: -180, ease: 'none', scrollTrigger: whole });
-  gsap.to('.sky-near', { y: -540, ease: 'none', scrollTrigger: whole });
-  gsap.to('.fore-in', { y: function () { return -window.innerHeight * 2.3; }, ease: 'none', scrollTrigger: whole });
-
-  /* 內文的卡片從下方帶一點傾斜浮上來；標題走得比卡片慢一點 */
-  gsap.utils.toArray('.rv').forEach(function (el) {
-    gsap.from(el, {
-      y: 64, rotationX: 14, scale: .95, transformPerspective: 900, transformOrigin: '50% 100%', ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 102%', end: 'top 74%', scrub: .5 }
-    });
-  });
-  mm.add('(min-width: 861px)', function () {
-    gsap.utils.toArray('.drift').forEach(function (el) {
-      gsap.fromTo(el, { y: 46 }, { y: -46, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-  });
-
-  /* 滑鼠移動：整個房間在 3D 空間裡微微轉動，星空與光點也跟著偏移 */
-  if (canHover) {
-    var rx = gsap.quickTo(world, 'rotationX', { duration: .7, ease: 'power2.out' });
-    var ry = gsap.quickTo(world, 'rotationY', { duration: .7, ease: 'power2.out' });
-    var nx = gsap.quickTo('.sky-near', 'x', { duration: 1, ease: 'power2.out' });
-    var fx = gsap.quickTo('.fore-in', 'x', { duration: 1, ease: 'power2.out' });
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      var px = e.clientX / window.innerWidth - .5;
-      var py = e.clientY / window.innerHeight - .5;
-      ry(px * 9);
-      rx(-py * 6);
-      nx(-px * 14);
-      fx(-px * 46);
-    });
-  }
-
-  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  }, { threshold: .25 });
+  Array.prototype.forEach.call(document.querySelectorAll('.pop-in'), function (el) { io.observe(el); });
 })();
 </script>
 
